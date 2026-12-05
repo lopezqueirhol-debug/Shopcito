@@ -14,6 +14,29 @@ Esta guia define como trabajamos en Shopcito: ramas, commits, Pull Requests y co
 
 Ejemplos: `productController.js`, `getProducts()`, `class Order`, `/productos` (ruta de la API), `Contraseña incorrecta` (mensaje visible al usuario).
 
+## Estilo de codigo
+
+- Todas las sentencias terminan con punto y coma `;`.
+- Usar comillas simples `'` para cadenas de texto. Las comillas dobles `"` solo se usan dentro de JSON (`package.json`) y en el archivo `.env`.
+- Indentacion de 2 espacios.
+- Se formatea automaticamente con Prettier al guardar.
+
+Ejemplo correcto:
+
+```javascript
+const mongoose = require('mongoose');
+
+const conectarDB = async () => {
+  await mongoose.connect(process.env.MONGODB_URI);
+};
+```
+
+Ejemplo incorrecto:
+
+```javascript
+const mongoose = require("mongoose")
+```
+
 ## Ramas
 
 | Rama | Uso |
