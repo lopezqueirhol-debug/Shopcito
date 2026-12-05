@@ -4,14 +4,15 @@ Esta guia define como trabajamos en Shopcito: ramas, commits, Pull Requests y co
 
 ## Idioma
 
-| Que | Idioma |
-| :--- | :--- |
-| Codigo, carpetas, archivos, variables, funciones, clases | Ingles |
-| Rutas de la API | Español, segun la especificacion del proyecto |
-| Documentacion (README, CONTRIBUTING, plantilla de PR) | Español sin tildes (se permite la ñ cuando corresponda) |
-| Mensajes de commit | Español sin tildes (se permite la ñ cuando corresponda) |
-| Mensajes que ve el usuario en la interfaz | Español sin tildes (se permite la ñ cuando corresponda) |
+| Que                                                      | Idioma                                                  |
+| :------------------------------------------------------- | :------------------------------------------------------ |
+| Codigo, carpetas, archivos, variables, funciones, clases | Ingles                                                  |
+| Rutas de la API                                          | Español, segun la especificacion del proyecto           |
+| Documentacion (README, CONTRIBUTING, plantilla de PR)    | Español sin tildes (se permite la ñ cuando corresponda) |
+| Mensajes de commit                                       | Español sin tildes (se permite la ñ cuando corresponda) |
+| Mensajes que ve el usuario en la interfaz                | Español sin tildes (se permite la ñ cuando corresponda) |
 
+Nombres de funciones, variables, clases y archivos siempre en ingles, aunque describan el dominio (por ejemplo `connectDB`, no `conectarDB`). Solo los mensajes visibles, los commits y la documentacion van en espanol.
 Ejemplos: `productController.js`, `getProducts()`, `class Order`, `/productos` (ruta de la API), `Contraseña incorrecta` (mensaje visible al usuario).
 
 ## Estilo de codigo
@@ -34,28 +35,30 @@ const conectarDB = async () => {
 Ejemplo incorrecto:
 
 ```javascript
-const mongoose = require("mongoose")
+const mongoose = require('mongoose');
 ```
 
 ## Ramas
 
-| Rama | Uso |
-| :--- | :--- |
-| `main` | Version estable, solo recibe cambios desde `dev` |
-| `dev` | Rama de integracion del equipo |
-| `feat/<area>-<modulo>` | Nueva funcionalidad de cada integrante |
-| `fix/<descripcion>` | Correccion de un error |
-| `chore/<descripcion>` | Configuracion, dependencias o estructura |
-| `docs/<descripcion>` | Cambios en documentacion |
-| `refactor/<descripcion>` | Cambio de codigo sin alterar el comportamiento |
-| `style/<descripcion>` | Cambios de formato sin alterar la logica |
+| Rama                     | Uso                                              |
+| :----------------------- | :----------------------------------------------- |
+| `main`                   | Version estable, solo recibe cambios desde `dev` |
+| `dev`                    | Rama de integracion del equipo                   |
+| `feat/<area>-<modulo>`   | Nueva funcionalidad de cada integrante           |
+| `fix/<descripcion>`      | Correccion de un error                           |
+| `chore/<descripcion>`    | Configuracion, dependencias o estructura         |
+| `docs/<descripcion>`     | Cambios en documentacion                         |
+| `refactor/<descripcion>` | Cambio de codigo sin alterar el comportamiento   |
+| `style/<descripcion>`    | Cambios de formato sin alterar la logica         |
 
 Reglas:
+
 - El prefijo de la rama debe coincidir con el tipo de los commits que contiene.
 - Usa minusculas y guiones, sin tildes ni espacios: `fix/token-expirado`, no `Fix/Token Expirado`.
 - Una rama por tarea. Si una tarea termina, abre su PR y crea otra rama para la siguiente.
 
 Ejemplos de ramas de trabajo:
+
 - `feat/auth-backend`
 - `feat/productos-backend`
 - `feat/pedidos-backend`
@@ -76,16 +79,17 @@ git checkout -b feat/auth-backend
 
 Formato: `tipo: descripcion`, en espanol sin tildes, en modo imperativo (se permite la ñ cuando corresponda) .
 
-| Tipo | Uso |
-| :--- | :--- |
-| `feat` | Nueva funcionalidad |
-| `fix` | Correccion de un error |
-| `chore` | Configuracion, dependencias o estructura |
-| `docs` | Cambios en documentacion |
+| Tipo       | Uso                                            |
+| :--------- | :--------------------------------------------- |
+| `feat`     | Nueva funcionalidad                            |
+| `fix`      | Correccion de un error                         |
+| `chore`    | Configuracion, dependencias o estructura       |
+| `docs`     | Cambios en documentacion                       |
 | `refactor` | Cambio de codigo sin alterar el comportamiento |
-| `style` | Cambios de formato sin alterar la logica |
+| `style`    | Cambios de formato sin alterar la logica       |
 
 Reglas:
+
 - Un commit por proceso atomico (por ejemplo, instalar dependencias en un commit y crear un modelo es otro).
 - Mensaje corto y claro, maximo 72 caracteres.
 - Sin tildes en el mensaje.
