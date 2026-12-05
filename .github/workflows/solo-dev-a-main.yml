@@ -1,0 +1,17 @@
+name: Solo dev a main
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verificar-origen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar que el PR venga de dev
+        run: |
+          if [ "${{ github.head_ref }}" != "dev" ]; then
+            echo "Solo se aceptan PR a main desde la rama dev."
+            exit 1
+          fi
