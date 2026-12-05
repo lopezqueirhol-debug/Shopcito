@@ -1,11 +1,13 @@
 {
-  "name": "backend",
+  "name": "shopcito-backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "description": "API REST de Shopcito",
+  "main": "app.js",
+"scripts": {
+  "start": "node app.js",
+  "dev": "nodemon app.js",
+  "seed": "node seed.js"
+},
   "keywords": [],
   "type": "commonjs",
   "dependencies": {
