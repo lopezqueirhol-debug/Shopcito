@@ -6,12 +6,12 @@ Los clientes pueden explorar el catalogo, agregar productos al carrito, realizar
 
 ## Integrantes
 
-| Integrante | Matrícula | Módulo encargado |
-| :--- | :--- | :--- |
-| Stephen Reynoso | 2025-2009 | Autenticación y usuarios |
-| Sebastian Ferreras | 2025-1987 | Productos y catálogo |
-| Queirhol Lopez | 20205-1986 | Carrito y pedidos |
-| Yeudy Diaz | 2025-2001 | Panel de administración y documentación |
+| Integrante         | Matrícula  | Módulo encargado                        |
+| :----------------- | :--------- | :-------------------------------------- |
+| Stephen Reynoso    | 2025-2009  | Autenticación y usuarios                |
+| Sebastian Ferreras | 2025-1987  | Productos y catálogo                    |
+| Queirhol Lopez     | 20205-1986 | Carrito y pedidos                       |
+| Yeudy Diaz         | 2025-2001  | Panel de administración y documentación |
 
 ## Tecnologias
 
@@ -40,7 +40,20 @@ shopcito/
 │       ├── middlewares/   (JWT, roles, validaciones)
 │       └── views/         (V: formato de las respuestas JSON)
 └── frontend/
+    ├── package.json
+    ├── vite.config.js
+    ├── index.html
+    ├── dist/            (generado por npm run build, no se versiona)
     └── src/
+        ├── main.jsx
+        ├── App.jsx
+        ├── components/
+        ├── pages/
+        ├── context/
+        ├── services/
+        │   └── api.js
+        └── styles/
+            └── global.css
 ```
 
 ## Requisitos previos
@@ -104,26 +117,26 @@ Abre la URL que muestra Vite (normalmente `http://localhost:5173`).
 
 ## Credenciales de prueba
 
-| Rol | Correo | Contrasena |
-| :--- | :--- | :--- |
-| Administrador | admin@shopcito.com | admin123 |
-| Cliente | cliente@shopcito.com | cliente123 |
+| Rol           | Correo               | Contrasena |
+| :------------ | :------------------- | :--------- |
+| Administrador | admin@shopcito.com   | admin123   |
+| Cliente       | cliente@shopcito.com | cliente123 |
 
 ## Endpoints principales
 
-| Metodo | Ruta | Accion | Acceso |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/auth/registro` | Registrar un cliente | Publico |
-| `POST` | `/auth/login` | Iniciar sesion | Publico |
-| `GET` | `/productos` | Listar con busqueda y categoria | Publico |
-| `GET` | `/productos/:id` | Detalle de un producto | Publico |
-| `POST` | `/productos` | Crear un producto con foto | Admin |
-| `PUT` | `/productos/:id` | Actualizar un producto | Admin |
-| `DELETE` | `/productos/:id` | Eliminar un producto | Admin |
-| `POST` | `/pedidos` | Crear un pedido desde el carrito | Cliente |
-| `GET` | `/pedidos/mis-pedidos` | Historial del cliente | Cliente |
-| `GET` | `/pedidos` | Listar todos los pedidos | Admin |
-| `PUT` | `/pedidos/:id/estado` | Cambiar el estado de un pedido | Admin |
+| Metodo   | Ruta                   | Accion                           | Acceso  |
+| :------- | :--------------------- | :------------------------------- | :------ |
+| `POST`   | `/auth/registro`       | Registrar un cliente             | Publico |
+| `POST`   | `/auth/login`          | Iniciar sesion                   | Publico |
+| `GET`    | `/productos`           | Listar con busqueda y categoria  | Publico |
+| `GET`    | `/productos/:id`       | Detalle de un producto           | Publico |
+| `POST`   | `/productos`           | Crear un producto con foto       | Admin   |
+| `PUT`    | `/productos/:id`       | Actualizar un producto           | Admin   |
+| `DELETE` | `/productos/:id`       | Eliminar un producto             | Admin   |
+| `POST`   | `/pedidos`             | Crear un pedido desde el carrito | Cliente |
+| `GET`    | `/pedidos/mis-pedidos` | Historial del cliente            | Cliente |
+| `GET`    | `/pedidos`             | Listar todos los pedidos         | Admin   |
+| `PUT`    | `/pedidos/:id/estado`  | Cambiar el estado de un pedido   | Admin   |
 
 ## Contribuir
 
