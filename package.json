@@ -1,0 +1,22 @@
+{
+  "name": "shopcito",
+  "version": "1.0.0",
+  "description": "Tienda en linea desarrollada como proyecto final de la materia Programacion Web. Incluye una API REST con Node.js, Express y MongoDB, y un frontend con React.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lopezqueirhol-debug/Shopcito.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/lopezqueirhol-debug/Shopcito/issues"
+  },
+  "homepage": "https://github.com/lopezqueirhol-debug/Shopcito#readme",
+  "devDependencies": {
+    "prettier": "^3.10.2"
+  }
+}
