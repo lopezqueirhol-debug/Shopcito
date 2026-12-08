@@ -1,0 +1,23 @@
+// Responde 404 cuando ninguna ruta coincide
+const notFound = (req, res, next) => {
+  res.status(404).json({ message: 'Ruta no encontrada' });
+};
+
+// Manejador global, Express lo reconoce por tener 4 parametros
+const errorHandler = (err, req, res, next) => {
+  // Errores con codigo propio, por ejemplo los lanzados desde controladores
+  if (err.statusCode) {
+    return res.status(err.statusCode).json({ message: err.message });
+  }
+
+  // Falla de validacion del esquema, se devuelve el primer mensaje
+  if (err.name === 'ValidationError') {
+    const [firstError] = Object.values(err.errors);
+    return res.status(400).json({ message: firstError.message });
+  }
+
+  console.error(err);
+  res.status(500).json({ message: 'Error del servidor' });
+};
+
+module.exports = { notFound, errorHandler };
