@@ -6,7 +6,7 @@ const ProductCard = ({ product }) => {
       <img src={product.image} alt={product.name} width="200" />
       <h2>{product.name}</h2>
       <p>${product.price}</p>
-      <Link to={`/productos/${product._id}`}>Ver detalle</Link>
+      <Link to={`/products/${product._id}`}>Ver detalle</Link>
     </article>
   );
 };
