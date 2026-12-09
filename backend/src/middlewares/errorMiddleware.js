@@ -16,6 +16,15 @@ const errorHandler = (err, req, res, next) => {
     return res.status(400).json({ message: firstError.message });
   }
 
+  // Errores de multer, siempre se responden como 400 con mensaje en español
+  if (err.name === 'MulterError') {
+    const messages = {
+      LIMIT_FILE_SIZE: 'La imagen no puede superar 2 MB',
+      LIMIT_UNEXPECTED_FILE: 'El campo de la imagen debe llamarse image',
+    };
+    return res.status(400).json({ message: messages[err.code] || 'Error al subir la imagen' });
+  }
+
   console.error(err);
   res.status(500).json({ message: 'Error del servidor' });
 };
