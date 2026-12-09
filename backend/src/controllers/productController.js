@@ -77,4 +77,35 @@ const createProduct = async (req, res) => {
   }
 };
 
-module.exports = { getProducts, getProductById, createProduct };
+const updateProduct = async (req, res) => {
+  const { id } = req.params;
+  const newImage = req.file ? req.file.filename : null;
+
+  // Un id mal formado se trata igual que uno que no existe
+  const product = mongoose.isValidObjectId(id) ? await Product.findById(id) : null;
+
+  if (!product) {
+    // La foto ya se guardo antes de llegar aqui
+    await deleteImage(newImage);
+    return res.status(404).json({ message: 'Producto no encontrado' });
+  }
+
+  const oldImage = product.image;
+  product.set(pickProductFields(req.body));
+  if (newImage) product.image = newImage;
+
+  try {
+    // save corre todos los validadores, a diferencia de findByIdAndUpdate
+    await product.save();
+  } catch (err) {
+    await deleteImage(newImage);
+    throw err;
+  }
+
+  // La foto anterior se borra solo cuando el cambio ya quedo guardado
+  if (newImage) await deleteImage(oldImage);
+
+  res.json(formatProduct(product, req));
+};
+
+module.exports = { getProducts, getProductById, createProduct, updateProduct };
