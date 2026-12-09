@@ -13,6 +13,10 @@ const errorHandler = (err, req, res, next) => {
   // Falla de validacion del esquema, se devuelve el primer mensaje
   if (err.name === 'ValidationError') {
     const [firstError] = Object.values(err.errors);
+    // Con multipart todo llega como texto, un numero invalido da CastError en ingles
+    if (firstError.name === 'CastError') {
+      return res.status(400).json({ message: `Valor no valido para ${firstError.path}` });
+    }
     return res.status(400).json({ message: firstError.message });
   }
 
