@@ -108,4 +108,20 @@ const updateProduct = async (req, res) => {
   res.json(formatProduct(product, req));
 };
 
-module.exports = { getProducts, getProductById, createProduct, updateProduct };
+const deleteProduct = async (req, res) => {
+  const { id } = req.params;
+
+  // Un id mal formado se trata igual que uno que no existe
+  const product = mongoose.isValidObjectId(id) ? await Product.findByIdAndDelete(id) : null;
+
+  if (!product) {
+    return res.status(404).json({ message: 'Producto no encontrado' });
+  }
+
+  // La imagen se borra despues de eliminar el producto para no dejarlo sin foto si algo falla
+  await deleteImage(product.image);
+
+  res.json({ message: 'Producto eliminado' });
+};
+
+module.exports = { getProducts, getProductById, createProduct, updateProduct, deleteProduct };

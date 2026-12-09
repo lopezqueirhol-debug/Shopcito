@@ -4,7 +4,8 @@ const {
   getProductById,
   createProduct,
   updateProduct,
-} = require('../controllers/productController');
+  deleteProduct,
+} =require('../controllers/productController');
 const { upload } = require('../middlewares/uploadMiddleware');
 
 const router = express.Router();
@@ -17,5 +18,7 @@ router.post('/', upload.single('image'), createProduct);
 // router.post('/', protect, isAdmin, upload.single('image'), createProduct);
 router.put('/:id', upload.single('image'), updateProduct);
 // router.put('/:id', protect, isAdmin, upload.single('image'), updateProduct);
+router.delete('/:id', deleteProduct);
+// router.delete('/:id', protect, isAdmin, deleteProduct);
 
 module.exports = router;
