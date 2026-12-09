@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 const Product = require('../models/Product');
 const { PRODUCT_CATEGORIES } = require('../config/productCategories');
 const { formatProduct, formatProducts } = require('../views/productView');
+const { deleteImage } = require('../middlewares/uploadMiddleware');
 
 // Escapa los caracteres especiales para que la busqueda no se interprete como regex
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -46,4 +47,34 @@ const getProductById = async (req, res) => {
   res.json(formatProduct(product, req));
 };
 
-module.exports = { getProducts, getProductById };
+// Toma solo los campos permitidos para que nadie fije image o _id a mano
+const pickProductFields = (body = {}) => {
+  const fields = {};
+
+  ['name', 'description', 'price', 'category', 'stock'].forEach((key) => {
+    if (body[key] !== undefined) fields[key] = body[key];
+  });
+
+  return fields;
+};
+
+const createProduct = async (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ message: 'La imagen es obligatoria' });
+  }
+
+  try {
+    const product = await Product.create({
+      ...pickProductFields(req.body),
+      image: req.file.filename,
+    });
+
+    res.status(201).json(formatProduct(product, req));
+  } catch (err) {
+    // Evita dejar un archivo huerfano si el producto no se pudo crear
+    await deleteImage(req.file.filename);
+    throw err;
+  }
+};
+
+module.exports = { getProducts, getProductById, createProduct };
