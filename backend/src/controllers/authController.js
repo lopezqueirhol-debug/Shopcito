@@ -21,4 +21,20 @@ const register = async (req, res) => {
   res.status(201).json({ token: generateToken(user), user: formatUser(user) });
 };
 
-module.exports = { register };
+const login = async (req, res) => {
+  const { email, password } = req.body || {};
+
+  if (!email || !password || typeof email !== 'string' || typeof password !== 'string') {
+    return res.status(400).json({ message: 'Email y contrasena son obligatorios' });
+  }
+
+  const user = await User.findOne({ email: email.toLowerCase().trim() }).select('+password');
+
+  if (!user || !(await user.comparePassword(password))) {
+    return res.status(401).json({ message: 'Credenciales invalidas' });
+  }
+
+  res.json({ token: generateToken(user), user: formatUser(user) });
+};
+
+module.exports = { register, login };
