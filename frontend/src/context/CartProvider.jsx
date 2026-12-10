@@ -94,7 +94,11 @@ export const CartProvider = ({ children }) => {
     setItems((current) => current.filter((item) => item.productId !== productId));
   };
 
+  const clearCart = () => setItems([]);
+
   return (
-    <CartContext.Provider value={{ items, addItem, removeItem }}>{children}</CartContext.Provider>
+    <CartContext.Provider value={{ items, addItem, removeItem, clearCart }}>
+      {children}
+    </CartContext.Provider>
   );
 };
