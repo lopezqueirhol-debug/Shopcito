@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import CartItem from '../components/CartItem';
 import CartSummary from '../components/CartSummary';
+import OrderConfirmation from '../components/OrderConfirmation';
 import { useCart } from '../context/useCart';
 import { createOrder, isSessionError } from '../services/orderService';
 
@@ -10,6 +11,7 @@ const Cart = () => {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [needsLogin, setNeedsLogin] = useState(false);
+  const [confirmedOrder, setConfirmedOrder] = useState(null);
 
   const handleConfirm = async () => {
     if (submitting || items.length === 0) return;
@@ -25,7 +27,8 @@ const Cart = () => {
     setNeedsLogin(false);
     setSubmitting(true);
     try {
-      await createOrder(items);
+      const data = await createOrder(items);
+      setConfirmedOrder(data.order);
       clearCart();
     } catch (err) {
       setError(err.message || 'No se pudo realizar el pedido');
@@ -34,6 +37,10 @@ const Cart = () => {
       setSubmitting(false);
     }
   };
+
+  if (confirmedOrder) {
+    return <OrderConfirmation order={confirmedOrder} />;
+  }
 
   if (items.length === 0) {
     return (
