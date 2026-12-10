@@ -77,4 +77,6 @@ const createOrder = async (userId, requestedItems) => {
   }
 };
 
-module.exports = { buildOrderItems, createOrder };
+const listUserOrders = (userId) => Order.find({ user: userId }).sort({ date: -1 });
+
+module.exports = { buildOrderItems, createOrder, listUserOrders };
