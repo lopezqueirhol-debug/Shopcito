@@ -96,8 +96,20 @@ export const CartProvider = ({ children }) => {
 
   const clearCart = () => setItems([]);
 
+  const updateQuantity = (productId, quantity) => {
+    if (!Number.isInteger(quantity)) return;
+
+    setItems((current) =>
+      current.map((item) =>
+        item.productId === productId
+          ? { ...item, quantity: Math.min(Math.max(quantity, 1), item.stock) }
+          : item
+      )
+    );
+  };
+
   return (
-    <CartContext.Provider value={{ items, addItem, removeItem, clearCart }}>
+    <CartContext.Provider value={{ items, addItem, updateQuantity, removeItem, clearCart }}>
       {children}
     </CartContext.Provider>
   );
