@@ -14,6 +14,13 @@ const Cart = () => {
   const handleConfirm = async () => {
     if (submitting || items.length === 0) return;
 
+    const token = localStorage.getItem('token');
+    if (!token) {
+      setError('Inicia sesion para realizar tu pedido');
+      setNeedsLogin(true);
+      return;
+    }
+
     setError('');
     setNeedsLogin(false);
     setSubmitting(true);
