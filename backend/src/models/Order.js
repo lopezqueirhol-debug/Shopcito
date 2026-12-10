@@ -18,7 +18,13 @@ const orderSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
   },
-  items: [orderItemSchema],
+  items: {
+    type: [orderItemSchema],
+    validate: {
+      validator: (items) => items.length > 0,
+      message: 'El pedido debe tener al menos un producto',
+    },
+  },
   total: Number,
   status: {
     type: String,
