@@ -4,4 +4,19 @@ const formatAdminSummary = (summary) => ({
   pendingOrders: summary.pendingOrders || 0,
 });
 
-module.exports = { formatAdminSummary };
+const formatAdminOrder = (order) => ({
+  id: order._id,
+  user: order.user,
+  items: order.items,
+  total: order.total,
+  status: order.status,
+  createdAt: order.createdAt,
+});
+
+const formatAdminOrders = (orders) => orders.map(formatAdminOrder);
+
+module.exports = {
+  formatAdminSummary,
+  formatAdminOrder,
+  formatAdminOrders,
+};
