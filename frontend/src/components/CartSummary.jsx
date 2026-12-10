@@ -15,7 +15,9 @@ const CartSummary = ({ itemCount, total, onConfirm, submitting = false }) => {
           <dd>{formatPrice(total)}</dd>
         </div>
       </dl>
-      <p className="cart-summary__note">El precio final se verifica con el servidor al confirmar.</p>
+      <p className="cart-summary__note">
+        El precio final se verifica con el servidor al confirmar.
+      </p>
       <div className="cart-summary__actions">
         <button
           type="button"
