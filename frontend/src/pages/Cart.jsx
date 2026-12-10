@@ -3,19 +3,26 @@ import { Link } from 'react-router-dom';
 import CartItem from '../components/CartItem';
 import CartSummary from '../components/CartSummary';
 import { useCart } from '../context/useCart';
-import { createOrder } from '../services/orderService';
+import { createOrder, isSessionError } from '../services/orderService';
 
 const Cart = () => {
   const { items, updateQuantity, removeItem, clearCart, total, itemCount } = useCart();
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+  const [needsLogin, setNeedsLogin] = useState(false);
 
   const handleConfirm = async () => {
     if (submitting || items.length === 0) return;
 
+    setError('');
+    setNeedsLogin(false);
     setSubmitting(true);
     try {
       await createOrder(items);
       clearCart();
+    } catch (err) {
+      setError(err.message || 'No se pudo realizar el pedido');
+      setNeedsLogin(isSessionError(err));
     } finally {
       setSubmitting(false);
     }
@@ -51,6 +58,17 @@ const Cart = () => {
             {items.length} {productLabel}, {itemCount} {unitLabel}
           </p>
         </header>
+
+        {error && (
+          <div className="cart-alert" role="alert">
+            <span>{error}</span>
+            {needsLogin && (
+              <Link to="/login" className="cart-alert__link">
+                Iniciar sesion
+              </Link>
+            )}
+          </div>
+        )}
 
         <div className="cart-page__layout">
           <div className="cart-page__list">
