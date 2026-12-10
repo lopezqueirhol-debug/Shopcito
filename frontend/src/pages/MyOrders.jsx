@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import OrderCard from '../components/OrderCard';
 import { getMyOrders, isSessionError } from '../services/orderService';
+import '../styles/orderTheme.css';
+import '../styles/myOrders.css';
 
 const MISSING_SESSION_MESSAGE = 'Inicia sesion para ver tus pedidos';
 

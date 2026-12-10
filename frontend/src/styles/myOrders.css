@@ -1,0 +1,218 @@
+.my-orders-page {
+  min-height: calc(100vh - 64px);
+  background: var(--orders-page-bg);
+  color: var(--orders-ink);
+  padding: 2rem 1.25rem 3rem;
+}
+
+.my-orders-page__container {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.my-orders-page__header {
+  margin-bottom: 1.5rem;
+}
+
+.my-orders-page__title {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--orders-ink);
+}
+
+.my-orders-page__subtitle {
+  margin: 0.35rem 0 0;
+  color: var(--orders-muted);
+  font-size: 0.95rem;
+}
+
+.my-orders-page__status {
+  padding: 2rem 0;
+  color: var(--orders-muted);
+  font-weight: 500;
+}
+
+.my-orders-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.35rem;
+  border-radius: 12px;
+  background: var(--orders-danger-bg);
+  color: var(--orders-danger-text);
+  border: 1px solid #e7b5b0;
+}
+
+.my-orders-alert__text {
+  margin: 0;
+  font-weight: 500;
+}
+
+.my-orders-alert__cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  background: var(--orders-accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.my-orders-alert__cta:hover {
+  background: var(--orders-accent-hover);
+}
+
+.my-orders-empty {
+  max-width: 480px;
+  margin: 2.5rem auto;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  background: var(--orders-surface);
+  border: 1px solid var(--orders-border);
+  border-radius: 14px;
+  box-shadow: var(--orders-shadow);
+}
+
+.my-orders-empty__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+  color: var(--orders-ink);
+}
+
+.my-orders-empty__text {
+  margin: 0 0 1.5rem;
+  color: var(--orders-muted);
+}
+
+.my-orders-empty__cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.4rem;
+  border-radius: 10px;
+  background: var(--orders-accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.my-orders-empty__cta:hover {
+  background: var(--orders-accent-hover);
+}
+
+.my-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.order-card {
+  background: var(--orders-surface);
+  border: 1px solid var(--orders-border);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--orders-shadow);
+}
+
+.order-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--orders-divider);
+}
+
+.order-card__code {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--orders-ink);
+}
+
+.order-card__date {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--orders-muted);
+}
+
+.order-card__status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.order-card__status--pending {
+  background: var(--orders-pending-bg);
+  color: var(--orders-pending-text);
+}
+
+.order-card__status--shipped {
+  background: var(--orders-shipped-bg);
+  color: var(--orders-shipped-text);
+}
+
+.order-card__status--delivered {
+  background: var(--orders-delivered-bg);
+  color: var(--orders-delivered-text);
+}
+
+.order-card__status--default {
+  background: var(--orders-mint-soft);
+  color: var(--orders-ink);
+}
+
+.order-card__items {
+  list-style: none;
+  margin: 0;
+  padding: 0.6rem 0;
+}
+
+.order-card__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  font-size: 0.95rem;
+}
+
+.order-card__item-name {
+  color: var(--orders-ink);
+}
+
+.order-card__item-price {
+  color: var(--orders-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.order-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--orders-divider);
+}
+
+.order-card__total-label {
+  font-size: 0.9rem;
+  color: var(--orders-muted);
+}
+
+.order-card__total {
+  font-size: 1.15rem;
+  color: var(--orders-ink);
+}
+
+.my-orders-alert__cta:focus-visible,
+.my-orders-empty__cta:focus-visible {
+  outline: 2px solid var(--orders-accent);
+  outline-offset: 2px;
+}
