@@ -2,6 +2,22 @@ require('dotenv').config();
 const mongoose = require('mongoose');
 const connectDB = require('./src/config/db');
 const Product = require('./src/models/Product');
+const User = require('./src/models/User');
+
+const sampleUsers = [
+  {
+    name: 'Administrador',
+    email: 'admin@shopcito.com',
+    password: 'admin123',
+    role: 'admin',
+  },
+  {
+    name: 'Cliente Demo',
+    email: 'cliente@shopcito.com',
+    password: 'cliente123',
+    role: 'cliente',
+  },
+];
 
 const sampleProducts = [
   {
@@ -10,7 +26,7 @@ const sampleProducts = [
     price: 750,
     stock: 25,
     category: 'ropa',
-    image: '',
+    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600',
   },
   {
     name: 'Auriculares Inalambricos',
@@ -18,7 +34,7 @@ const sampleProducts = [
     price: 2400,
     stock: 12,
     category: 'electronica',
-    image: '',
+    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600',
   },
   {
     name: 'Taza de Ceramica',
@@ -26,14 +42,19 @@ const sampleProducts = [
     price: 450,
     stock: 40,
     category: 'hogar',
-    image: '',
+    image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600',
   },
 ];
 
 const runSeed = async () => {
   try {
     await connectDB();
-    await Product.deleteMany();
+    await Promise.all([User.deleteMany({}), Product.deleteMany({})]);
+
+    for (const userData of sampleUsers) {
+      await User.create(userData);
+    }
+
     await Product.insertMany(sampleProducts);
     console.log('Datos de prueba cargados correctamente');
   } catch (error) {
