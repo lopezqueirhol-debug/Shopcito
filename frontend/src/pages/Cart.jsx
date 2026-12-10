@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
+import CartItem from '../components/CartItem';
+import CartSummary from '../components/CartSummary';
 import { useCart } from '../context/useCart';
 
 const Cart = () => {
-  const { items } = useCart();
+  const { items, updateQuantity, removeItem, total, itemCount } = useCart();
 
   if (items.length === 0) {
     return (
@@ -22,12 +24,33 @@ const Cart = () => {
     );
   }
 
+  const productLabel = items.length === 1 ? 'producto' : 'productos';
+  const unitLabel = itemCount === 1 ? 'unidad' : 'unidades';
+
   return (
     <section className="cart-page">
       <div className="cart-page__container">
         <header className="cart-page__header">
           <h1 className="cart-page__title">Tu carrito</h1>
+          <p className="cart-page__subtitle">
+            {items.length} {productLabel}, {itemCount} {unitLabel}
+          </p>
         </header>
+
+        <div className="cart-page__layout">
+          <div className="cart-page__list">
+            {items.map((item) => (
+              <CartItem
+                key={item.productId}
+                item={item}
+                onUpdateQuantity={updateQuantity}
+                onRemove={removeItem}
+              />
+            ))}
+          </div>
+
+          <CartSummary itemCount={itemCount} total={total} onConfirm={() => {}} />
+        </div>
       </div>
     </section>
   );
