@@ -20,3 +20,8 @@ export const createOrder = (items) =>
   });
 
 export const getMyOrders = () => requestOrdersApi('/pedidos/mis-pedidos');
+
+export const isSessionError = (error) => {
+  const message = typeof error === 'string' ? error : error?.message || '';
+  return /^Token\b/i.test(message.trim());
+};
