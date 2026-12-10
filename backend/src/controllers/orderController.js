@@ -1,10 +1,6 @@
 const orderService = require('../services/orderService');
 const { formatOrder, formatOrders } = require('../views/orderView');
 
-const notImplemented = (req, res) => {
-  res.status(501).json({ message: 'No implementado' });
-};
-
 const createOrder = async (req, res) => {
   const { items } = req.body || {};
   const order = await orderService.createOrder(req.user.id, items);
@@ -25,9 +21,19 @@ const getAllOrders = async (req, res) => {
   res.json({ orders: formatOrders(orders) });
 };
 
+const updateStatus = async (req, res) => {
+  const { status } = req.body || {};
+  const order = await orderService.updateOrderStatus(req.params.id, status);
+
+  res.json({
+    message: 'Estado del pedido actualizado',
+    order: formatOrder(order),
+  });
+};
+
 module.exports = {
   createOrder,
   getMyOrders,
   getAllOrders,
-  updateStatus: notImplemented,
+  updateStatus,
 };
