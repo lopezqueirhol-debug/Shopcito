@@ -216,3 +216,19 @@
   outline: 2px solid var(--orders-accent);
   outline-offset: 2px;
 }
+
+@media (max-width: 560px) {
+  .order-card {
+    padding: 1rem 1.1rem;
+  }
+
+  .order-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .order-card__item {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+}
