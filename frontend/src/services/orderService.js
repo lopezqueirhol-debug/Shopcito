@@ -5,7 +5,7 @@ const requestOrdersApi = async (route, options) => {
     return await api(route, options);
   } catch (error) {
     if (error instanceof TypeError) {
-      throw new Error('No se pudo conectar con el servidor');
+      throw new Error('No se pudo conectar con el servidor', { cause: error });
     }
     throw error;
   }
