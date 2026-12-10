@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CartContext } from './cartContext';
 
 const STORAGE_KEY = 'cart';
@@ -50,6 +50,14 @@ const readStoredCart = () => {
 
 export const CartProvider = ({ children }) => {
   const [items] = useState(readStoredCart);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      // Ignora fallos de cuota o modo privado del navegador
+    }
+  }, [items]);
 
   return <CartContext.Provider value={{ items }}>{children}</CartContext.Provider>;
 };
