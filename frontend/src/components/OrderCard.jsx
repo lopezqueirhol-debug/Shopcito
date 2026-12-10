@@ -1,4 +1,5 @@
 import { formatOrderCode, formatOrderDate } from '../utils/formatOrder';
+import { formatPrice } from '../utils/formatPrice';
 import { getOrderStatusMeta } from '../utils/orderStatus';
 
 const OrderCard = ({ order }) => {
@@ -19,6 +20,25 @@ const OrderCard = ({ order }) => {
           {statusMeta.label}
         </span>
       </header>
+
+      <ul className="order-card__items">
+        {order.items.map((item) => {
+          const subtotal = (Math.round(item.price * 100) * item.quantity) / 100;
+          return (
+            <li key={item.productId || item.name} className="order-card__item">
+              <span className="order-card__item-name">
+                {item.name} x{item.quantity}
+              </span>
+              <span className="order-card__item-price">{formatPrice(subtotal)}</span>
+            </li>
+          );
+        })}
+      </ul>
+
+      <footer className="order-card__footer">
+        <span className="order-card__total-label">Total</span>
+        <strong className="order-card__total">{formatPrice(order.total)}</strong>
+      </footer>
     </article>
   );
 };
