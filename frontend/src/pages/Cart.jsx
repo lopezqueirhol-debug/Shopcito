@@ -1,10 +1,25 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import CartItem from '../components/CartItem';
 import CartSummary from '../components/CartSummary';
 import { useCart } from '../context/useCart';
+import { createOrder } from '../services/orderService';
 
 const Cart = () => {
-  const { items, updateQuantity, removeItem, total, itemCount } = useCart();
+  const { items, updateQuantity, removeItem, clearCart, total, itemCount } = useCart();
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleConfirm = async () => {
+    if (submitting || items.length === 0) return;
+
+    setSubmitting(true);
+    try {
+      await createOrder(items);
+      clearCart();
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   if (items.length === 0) {
     return (
@@ -45,11 +60,17 @@ const Cart = () => {
                 item={item}
                 onUpdateQuantity={updateQuantity}
                 onRemove={removeItem}
+                disabled={submitting}
               />
             ))}
           </div>
 
-          <CartSummary itemCount={itemCount} total={total} onConfirm={() => {}} />
+          <CartSummary
+            itemCount={itemCount}
+            total={total}
+            onConfirm={handleConfirm}
+            submitting={submitting}
+          />
         </div>
       </div>
     </section>
