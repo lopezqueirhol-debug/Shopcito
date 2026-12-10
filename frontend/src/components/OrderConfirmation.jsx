@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { formatOrderCode } from '../utils/formatOrder';
 import { formatPrice } from '../utils/formatPrice';
+import '../styles/orderTheme.css';
+import '../styles/orderConfirmation.css';
 
 const OrderConfirmation = ({ order }) => {
   const code = formatOrderCode(order.id);
