@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react';
-import { getMyOrders } from '../services/orderService';
+import { Link } from 'react-router-dom';
+import { getMyOrders, isSessionError } from '../services/orderService';
+
+const MISSING_SESSION_MESSAGE = 'Inicia sesion para ver tus pedidos';
 
 const MyOrders = () => {
   const [orders, setOrders] = useState(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(() =>
+    localStorage.getItem('token') ? '' : MISSING_SESSION_MESSAGE
+  );
 
   useEffect(() => {
+    if (!localStorage.getItem('token')) return undefined;
+
     let cancelled = false;
 
     getMyOrders()
@@ -26,6 +33,7 @@ const MyOrders = () => {
   }, []);
 
   const loading = orders === null && !error;
+  const needsLogin = error === MISSING_SESSION_MESSAGE || isSessionError(error);
 
   return (
     <section className="my-orders-page">
@@ -36,6 +44,29 @@ const MyOrders = () => {
         </header>
 
         {loading && <p className="my-orders-page__status">Cargando tus pedidos...</p>}
+
+        {!loading && error && (
+          <div className="my-orders-alert" role="alert">
+            <p className="my-orders-alert__text">{error}</p>
+            {needsLogin && (
+              <Link to="/login" className="my-orders-alert__cta">
+                Iniciar sesion
+              </Link>
+            )}
+          </div>
+        )}
+
+        {!loading && !error && orders.length === 0 && (
+          <div className="my-orders-empty">
+            <h2 className="my-orders-empty__title">Aun no tienes pedidos</h2>
+            <p className="my-orders-empty__text">
+              Cuando confirmes una compra en el carrito, podras seguir su estado aqui.
+            </p>
+            <Link to="/" className="my-orders-empty__cta">
+              Explorar catalogo
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );
