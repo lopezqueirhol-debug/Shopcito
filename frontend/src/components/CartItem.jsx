@@ -1,8 +1,9 @@
 import { formatPrice } from '../utils/formatPrice';
 
-const CartItem = ({ item, onUpdateQuantity, disabled = false }) => {
+const CartItem = ({ item, onUpdateQuantity, onRemove, disabled = false }) => {
   const canDecrease = !disabled && item.quantity > 1;
   const canIncrease = !disabled && item.quantity < item.stock;
+  const subtotal = (Math.round(item.price * 100) * item.quantity) / 100;
   return (
     <article className="cart-item">
       <div className="cart-item__media">
@@ -43,6 +44,18 @@ const CartItem = ({ item, onUpdateQuantity, disabled = false }) => {
             +
           </button>
         </div>
+      </div>
+      <div className="cart-item__summary">
+        <p className="cart-item__subtotal">{formatPrice(subtotal)}</p>
+        <button
+          type="button"
+          className="cart-item__remove"
+          onClick={() => onRemove(item.productId)}
+          disabled={disabled}
+          aria-label={`Quitar ${item.name} del carrito`}
+        >
+          Quitar
+        </button>
       </div>
     </article>
   );
