@@ -1,5 +1,5 @@
 const orderService = require('../services/orderService');
-const { formatOrder } = require('../views/orderView');
+const { formatOrder, formatOrders } = require('../views/orderView');
 
 const notImplemented = (req, res) => {
   res.status(501).json({ message: 'No implementado' });
@@ -15,9 +15,14 @@ const createOrder = async (req, res) => {
   });
 };
 
+const getMyOrders = async (req, res) => {
+  const orders = await orderService.listUserOrders(req.user.id);
+  res.json({ orders: formatOrders(orders) });
+};
+
 module.exports = {
   createOrder,
-  getMyOrders: notImplemented,
+  getMyOrders,
   getAllOrders: notImplemented,
   updateStatus: notImplemented,
 };
