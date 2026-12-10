@@ -7,3 +7,5 @@ export const createOrder = (items) =>
       items: items.map(({ productId, quantity }) => ({ productId, quantity })),
     }),
   });
+
+export const getMyOrders = () => api('/pedidos/mis-pedidos');
