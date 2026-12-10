@@ -4,13 +4,13 @@ const {
   getAllOrders,
   updateOrderStatus,
 } = require('../controllers/adminController');
-const { requireAdmin } = require('../middlewares/adminMiddleware');
-const { verifyToken } = require('../middlewares/authMiddleware');
+const { auth } = require('../middlewares/auth');
+const { requireRole } = require('../middlewares/role');
 
 const router = express.Router();
 
-router.get('/resumen', verifyToken, requireAdmin, getAdminSummary);
-router.get('/pedidos', verifyToken, requireAdmin, getAllOrders);
-router.put('/pedidos/:id/estado', verifyToken, requireAdmin, updateOrderStatus);
+router.get('/resumen', auth, requireRole('admin'), getAdminSummary);
+router.get('/pedidos', auth, requireRole('admin'), getAllOrders);
+router.put('/pedidos/:id/estado', auth, requireRole('admin'), updateOrderStatus);
 
 module.exports = router;
