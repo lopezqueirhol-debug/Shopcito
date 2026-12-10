@@ -86,7 +86,7 @@ const findOrderById = async (orderId) => {
     throw new AppError('Pedido no encontrado', 404);
   }
 
-  const order = await Order.findById(orderId);
+  const order = await Order.findById(orderId).populate('user', 'name email');
   if (!order) {
     throw new AppError('Pedido no encontrado', 404);
   }
