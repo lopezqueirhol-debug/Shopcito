@@ -17,8 +17,20 @@ const validateRequestedItems = (requestedItems) => {
   }
 };
 
+const mergeDuplicates = (requestedItems) => {
+  const merged = new Map();
+
+  for (const item of requestedItems) {
+    const key = String(item.productId);
+    merged.set(key, (merged.get(key) || 0) + item.quantity);
+  }
+
+  return merged;
+};
+
 const buildOrderItems = async (requestedItems) => {
   validateRequestedItems(requestedItems);
+  mergeDuplicates(requestedItems);
   return { items: [], total: 0 };
 };
 
