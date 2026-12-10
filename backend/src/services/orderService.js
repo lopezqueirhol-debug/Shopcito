@@ -79,4 +79,6 @@ const createOrder = async (userId, requestedItems) => {
 
 const listUserOrders = (userId) => Order.find({ user: userId }).sort({ date: -1 });
 
-module.exports = { buildOrderItems, createOrder, listUserOrders };
+const listAllOrders = () => Order.find().sort({ date: -1 }).populate('user', 'name email');
+
+module.exports = { buildOrderItems, createOrder, listUserOrders, listAllOrders };
