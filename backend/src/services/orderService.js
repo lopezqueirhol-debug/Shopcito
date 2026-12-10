@@ -94,4 +94,27 @@ const findOrderById = async (orderId) => {
   return order;
 };
 
-module.exports = { buildOrderItems, createOrder, listUserOrders, listAllOrders, findOrderById };
+const ALLOWED_TRANSITIONS = {
+  pendiente: 'enviado',
+  enviado: 'entregado',
+};
+
+const updateOrderStatus = async (orderId, newStatus) => {
+  const order = await findOrderById(orderId);
+
+  if (typeof newStatus !== 'string' || ALLOWED_TRANSITIONS[order.status] !== newStatus) {
+    throw new AppError(`No se puede cambiar el pedido de ${order.status} a ${newStatus}`, 400);
+  }
+
+  order.status = newStatus;
+  return order.save();
+};
+
+module.exports = {
+  buildOrderItems,
+  createOrder,
+  listUserOrders,
+  listAllOrders,
+  findOrderById,
+  updateOrderStatus,
+};
