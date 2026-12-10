@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import OrderCard from '../components/OrderCard';
 import { getMyOrders, isSessionError } from '../services/orderService';
 
 const MISSING_SESSION_MESSAGE = 'Inicia sesion para ver tus pedidos';
@@ -65,6 +66,14 @@ const MyOrders = () => {
             <Link to="/" className="my-orders-empty__cta">
               Explorar catalogo
             </Link>
+          </div>
+        )}
+
+        {!loading && !error && orders.length > 0 && (
+          <div className="my-orders-list">
+            {orders.map((order) => (
+              <OrderCard key={order.id} order={order} />
+            ))}
           </div>
         )}
       </div>
