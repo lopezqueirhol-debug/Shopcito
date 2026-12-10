@@ -81,4 +81,17 @@ const listUserOrders = (userId) => Order.find({ user: userId }).sort({ date: -1 
 
 const listAllOrders = () => Order.find().sort({ date: -1 }).populate('user', 'name email');
 
-module.exports = { buildOrderItems, createOrder, listUserOrders, listAllOrders };
+const findOrderById = async (orderId) => {
+  if (!mongoose.isValidObjectId(orderId)) {
+    throw new AppError('Pedido no encontrado', 404);
+  }
+
+  const order = await Order.findById(orderId);
+  if (!order) {
+    throw new AppError('Pedido no encontrado', 404);
+  }
+
+  return order;
+};
+
+module.exports = { buildOrderItems, createOrder, listUserOrders, listAllOrders, findOrderById };
