@@ -17,7 +17,15 @@ const orderItemSchema = new mongoose.Schema(
       required: [true, 'El precio es obligatorio'],
       min: [0, 'El precio no puede ser negativo'],
     },
-    quantity: Number,
+    quantity: {
+      type: Number,
+      required: [true, 'La cantidad es obligatoria'],
+      min: [1, 'La cantidad minima es 1'],
+      validate: {
+        validator: Number.isInteger,
+        message: 'La cantidad debe ser un numero entero',
+      },
+    },
   },
   { _id: false }
 );
