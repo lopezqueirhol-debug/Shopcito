@@ -1,6 +1,7 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
 const connectDB = require('./src/config/db');
+const Order = require('./src/models/Order');
 const Product = require('./src/models/Product');
 const User = require('./src/models/User');
 
@@ -49,7 +50,7 @@ const sampleProducts = [
 const runSeed = async () => {
   try {
     await connectDB();
-    await Promise.all([User.deleteMany({}), Product.deleteMany({})]);
+    await Promise.all([Order.deleteMany({}), User.deleteMany({}), Product.deleteMany({})]);
 
     for (const userData of sampleUsers) {
       await User.create(userData);
