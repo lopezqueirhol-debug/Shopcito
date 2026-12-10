@@ -4,6 +4,7 @@ const connectDB = require('./src/config/db');
 const Order = require('./src/models/Order');
 const Product = require('./src/models/Product');
 const User = require('./src/models/User');
+const { createOrder } = require('./src/services/orderService');
 
 const sampleUsers = [
   {
@@ -52,11 +53,21 @@ const runSeed = async () => {
     await connectDB();
     await Promise.all([Order.deleteMany({}), User.deleteMany({}), Product.deleteMany({})]);
 
+    const createdUsers = [];
     for (const userData of sampleUsers) {
-      await User.create(userData);
+      createdUsers.push(await User.create(userData));
     }
 
-    await Product.insertMany(sampleProducts);
+    const createdProducts = await Product.insertMany(sampleProducts);
+    const demoClient = createdUsers.find((user) => user.role === 'cliente');
+
+    if (demoClient && createdProducts.length >= 2) {
+      await createOrder(demoClient._id, [
+        { productId: createdProducts[0]._id, quantity: 2 },
+        { productId: createdProducts[1]._id, quantity: 1 },
+      ]);
+    }
+
     console.log('Datos de prueba cargados correctamente');
   } catch (error) {
     console.error('Error al cargar datos de prueba:', error.message);
