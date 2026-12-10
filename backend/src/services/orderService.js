@@ -1,6 +1,8 @@
 const mongoose = require('mongoose');
+const Order = require('../models/Order');
 const Product = require('../models/Product');
 const AppError = require('../utils/AppError');
+const { decrementStock } = require('./stockService');
 
 const validateRequestedItems = (requestedItems) => {
   if (!Array.isArray(requestedItems) || requestedItems.length === 0) {
@@ -55,6 +57,17 @@ const buildOrderItems = async (requestedItems) => {
   return { items, total: Math.round(total * 100) / 100 };
 };
 
-const createOrder = async () => null;
+const createOrder = async (userId, requestedItems) => {
+  const { items, total } = await buildOrderItems(requestedItems);
+
+  for (const item of items) {
+    const updated = await decrementStock(item.product, item.quantity);
+    if (!updated) {
+      throw new AppError(`Stock insuficiente para ${item.name}`, 400);
+    }
+  }
+
+  return Order.create({ user: userId, items, total });
+};
 
 module.exports = { buildOrderItems, createOrder };
