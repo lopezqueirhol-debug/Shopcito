@@ -1,6 +1,8 @@
 import { formatPrice } from '../utils/formatPrice';
 
-const CartItem = ({ item }) => {
+const CartItem = ({ item, onUpdateQuantity, disabled = false }) => {
+  const canDecrease = !disabled && item.quantity > 1;
+  const canIncrease = !disabled && item.quantity < item.stock;
   return (
     <article className="cart-item">
       <div className="cart-item__media">
@@ -16,6 +18,31 @@ const CartItem = ({ item }) => {
         <h2 className="cart-item__name">{item.name}</h2>
         <p className="cart-item__unit-price">{formatPrice(item.price)} c/u</p>
         <p className="cart-item__stock">Stock disponible: {item.stock}</p>
+      </div>
+      <div className="cart-item__controls">
+        <div className="cart-item__stepper" role="group" aria-label={`Cantidad de ${item.name}`}>
+          <button
+            type="button"
+            className="cart-item__step-btn"
+            onClick={() => onUpdateQuantity(item.productId, item.quantity - 1)}
+            disabled={!canDecrease}
+            aria-label={`Disminuir cantidad de ${item.name}`}
+          >
+            -
+          </button>
+          <span className="cart-item__qty" aria-live="polite">
+            {item.quantity}
+          </span>
+          <button
+            type="button"
+            className="cart-item__step-btn"
+            onClick={() => onUpdateQuantity(item.productId, item.quantity + 1)}
+            disabled={!canIncrease}
+            aria-label={`Aumentar cantidad de ${item.name}`}
+          >
+            +
+          </button>
+        </div>
       </div>
     </article>
   );
