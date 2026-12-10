@@ -35,10 +35,12 @@ shopcito/
 │       ├── app.js
 │       ├── config/
 │       ├── models/        (M: esquemas de Mongoose)
+│       ├── services/      (logica de negocio)
 │       ├── controllers/   (C: logica de cada ruta)
 │       ├── routes/        (URLs que llaman a los controladores)
 │       ├── middlewares/   (JWT, roles, validaciones)
-│       └── views/         (V: formato de las respuestas JSON)
+│       ├── views/         (V: formato de las respuestas JSON)
+│       └── utils/         (clases y funciones de apoyo)
 └── frontend/
     ├── package.json
     ├── vite.config.js
