@@ -20,9 +20,14 @@ const getMyOrders = async (req, res) => {
   res.json({ orders: formatOrders(orders) });
 };
 
+const getAllOrders = async (req, res) => {
+  const orders = await orderService.listAllOrders();
+  res.json({ orders: formatOrders(orders) });
+};
+
 module.exports = {
   createOrder,
   getMyOrders,
-  getAllOrders: notImplemented,
+  getAllOrders,
   updateStatus: notImplemented,
 };
