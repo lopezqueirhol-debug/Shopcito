@@ -5,9 +5,18 @@ const orderItemSchema = new mongoose.Schema(
     product: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Product',
+      required: [true, 'El producto es obligatorio'],
     },
-    name: String,
-    price: Number,
+    name: {
+      type: String,
+      required: [true, 'El nombre del producto es obligatorio'],
+      trim: true,
+    },
+    price: {
+      type: Number,
+      required: [true, 'El precio es obligatorio'],
+      min: [0, 'El precio no puede ser negativo'],
+    },
     quantity: Number,
   },
   { _id: false }
