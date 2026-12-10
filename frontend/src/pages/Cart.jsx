@@ -5,6 +5,8 @@ import CartSummary from '../components/CartSummary';
 import OrderConfirmation from '../components/OrderConfirmation';
 import { useCart } from '../context/useCart';
 import { createOrder, isSessionError } from '../services/orderService';
+import '../styles/orderTheme.css';
+import '../styles/cart.css';
 
 const Cart = () => {
   const { items, updateQuantity, removeItem, clearCart, total, itemCount } = useCart();
