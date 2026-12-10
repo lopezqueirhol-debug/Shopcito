@@ -102,7 +102,11 @@ const ALLOWED_TRANSITIONS = {
 const updateOrderStatus = async (orderId, newStatus) => {
   const order = await findOrderById(orderId);
 
-  if (typeof newStatus !== 'string' || ALLOWED_TRANSITIONS[order.status] !== newStatus) {
+  if (typeof newStatus !== 'string' || !newStatus.trim()) {
+    throw new AppError('Estado de pedido no valido', 400);
+  }
+
+  if (ALLOWED_TRANSITIONS[order.status] !== newStatus) {
     throw new AppError(`No se puede cambiar el pedido de ${order.status} a ${newStatus}`, 400);
   }
 
