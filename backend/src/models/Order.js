@@ -20,6 +20,14 @@ const orderSchema = new mongoose.Schema({
   },
   items: [orderItemSchema],
   total: Number,
+  status: {
+    type: String,
+    enum: {
+      values: ['pendiente', 'enviado', 'entregado'],
+      message: 'Estado de pedido no valido',
+    },
+    default: 'pendiente',
+  },
   date: {
     type: Date,
     default: Date.now,
