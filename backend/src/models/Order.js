@@ -34,6 +34,7 @@ const orderSchema = new mongoose.Schema({
   user: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
+    required: [true, 'El usuario es obligatorio'],
   },
   items: {
     type: [orderItemSchema],
@@ -42,7 +43,11 @@ const orderSchema = new mongoose.Schema({
       message: 'El pedido debe tener al menos un producto',
     },
   },
-  total: Number,
+  total: {
+    type: Number,
+    required: [true, 'El total es obligatorio'],
+    min: [0, 'El total no puede ser negativo'],
+  },
   status: {
     type: String,
     enum: {
