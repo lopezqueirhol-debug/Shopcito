@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const Product = require('../models/Product');
 const AppError = require('../utils/AppError');
 
 const validateRequestedItems = (requestedItems) => {
@@ -30,8 +31,26 @@ const mergeDuplicates = (requestedItems) => {
 
 const buildOrderItems = async (requestedItems) => {
   validateRequestedItems(requestedItems);
-  mergeDuplicates(requestedItems);
-  return { items: [], total: 0 };
+  const merged = mergeDuplicates(requestedItems);
+  const ids = [...merged.keys()];
+  const products = await Product.find({ _id: { $in: ids } });
+  const productsById = new Map(products.map((product) => [String(product._id), product]));
+
+  const items = ids.map((id) => {
+    const product = productsById.get(id);
+    if (!product) {
+      throw new AppError(`Producto no encontrado: ${id}`, 400);
+    }
+
+    return {
+      product: product._id,
+      name: product.name,
+      price: product.price,
+      quantity: merged.get(id),
+    };
+  });
+
+  return { items, total: 0 };
 };
 
 const createOrder = async () => null;
