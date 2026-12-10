@@ -11,3 +11,10 @@ export const formatOrderDate = (value) => {
   }
   return dateFormatter.format(date);
 };
+
+export const formatOrderCode = (orderId) => {
+  if (typeof orderId !== 'string' || !orderId.trim()) {
+    return '#------';
+  }
+  return `#${orderId.trim().slice(-6).toUpperCase()}`;
+};
