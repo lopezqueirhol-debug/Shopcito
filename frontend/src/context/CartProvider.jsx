@@ -49,7 +49,7 @@ const readStoredCart = () => {
 };
 
 export const CartProvider = ({ children }) => {
-  const [items] = useState(readStoredCart);
+  const [items, setItems] = useState(readStoredCart);
 
   useEffect(() => {
     try {
@@ -59,5 +59,36 @@ export const CartProvider = ({ children }) => {
     }
   }, [items]);
 
-  return <CartContext.Provider value={{ items }}>{children}</CartContext.Provider>;
+  const addItem = (product) => {
+    if (!product || typeof product.id !== 'string' || !product.id.trim()) return;
+    const stock = Number(product.stock);
+    if (!Number.isInteger(stock) || stock < 1) return;
+
+    const productId = product.id.trim();
+
+    setItems((current) => {
+      const existing = current.find((item) => item.productId === productId);
+      if (existing) {
+        return current.map((item) =>
+          item.productId === productId && item.quantity < stock
+            ? { ...item, stock, quantity: item.quantity + 1 }
+            : item
+        );
+      }
+
+      return [
+        ...current,
+        {
+          productId,
+          name: product.name,
+          price: Number(product.price),
+          imageUrl: typeof product.imageUrl === 'string' ? product.imageUrl : '',
+          stock,
+          quantity: 1,
+        },
+      ];
+    });
+  };
+
+  return <CartContext.Provider value={{ items, addItem }}>{children}</CartContext.Provider>;
 };
