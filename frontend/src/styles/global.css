@@ -105,16 +105,17 @@
 }
 
 .product-card {
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
   background: #fff;
+  box-shadow: 0 2px 10px rgba(17, 24, 39, 0.06);
 }
 
-.product-card__link {
+.product-card__media {
   display: block;
-  color: inherit;
-  text-decoration: none;
 }
 
 .product-card__image {
@@ -122,35 +123,74 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  background: #f2f2f2;
+  background: var(--color-soft);
 }
 
 .product-card__body {
-  padding: 0.75rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
 }
 
 .product-card__category {
-  font-size: 0.75rem;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #666;
 }
 
 .product-card__name {
-  margin: 0.25rem 0;
-  font-size: 1rem;
+  color: var(--color-ink);
+  font-family: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.product-card__stock {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.product-card__stock--out {
+  color: var(--color-danger);
+}
+
+.product-card__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 10px;
 }
 
 .product-card__price {
-  margin: 0;
+  font-family: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  font-size: 22px;
   font-weight: 700;
 }
 
-.product-card__badge {
-  display: inline-block;
-  margin-top: 0.5rem;
-  padding: 0.125rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  background: #b00020;
-  color: #fff;
+.product-card__button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--color-control-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.product-card__button:disabled {
+  border-color: #a7c3be;
+  background: var(--color-soft);
+  color: var(--color-muted);
+  cursor: not-allowed;
 }
