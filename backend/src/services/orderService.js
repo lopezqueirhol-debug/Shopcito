@@ -94,9 +94,10 @@ const findOrderById = async (orderId) => {
   return order;
 };
 
+// Un pedido se cancela solo antes de entregarse, entregado y cancelado son finales
 const ALLOWED_TRANSITIONS = {
-  pendiente: 'enviado',
-  enviado: 'entregado',
+  pendiente: ['enviado', 'cancelado'],
+  enviado: ['entregado', 'cancelado'],
 };
 
 const updateOrderStatus = async (orderId, newStatus) => {
@@ -106,12 +107,19 @@ const updateOrderStatus = async (orderId, newStatus) => {
     throw new AppError('Estado de pedido no valido', 400);
   }
 
-  if (ALLOWED_TRANSITIONS[order.status] !== newStatus) {
+  if (!(ALLOWED_TRANSITIONS[order.status] || []).includes(newStatus)) {
     throw new AppError(`No se puede cambiar el pedido de ${order.status} a ${newStatus}`, 400);
   }
 
   order.status = newStatus;
-  return order.save();
+  const saved = await order.save();
+
+  // Las unidades de un pedido cancelado vuelven al inventario
+  if (newStatus === 'cancelado') {
+    await Promise.all(saved.items.map((item) => restoreStock(item.product, item.quantity)));
+  }
+
+  return saved;
 };
 
 module.exports = {
