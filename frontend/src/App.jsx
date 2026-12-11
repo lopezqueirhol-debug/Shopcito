@@ -1,4 +1,4 @@
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes, useLocation, useParams } from 'react-router-dom';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
 import AdminLayout from './components/admin/AdminLayout';
@@ -12,10 +12,16 @@ import MyOrders from './pages/MyOrders';
 import NotFound from './pages/NotFound';
 import AdminSummary from './pages/admin/AdminSummary';
 import AdminProducts from './pages/admin/AdminProducts';
+import AdminProductForm from './pages/admin/AdminProductForm';
 import AdminOrders from './pages/admin/AdminOrders';
 
 // El panel tiene su propio menu lateral y las pantallas de acceso van a pantalla completa
 const FULL_SCREEN_PATHS = ['/login', '/register'];
+
+const EditProductRoute = () => {
+  const { id } = useParams();
+  return <AdminProductForm key={id} />;
+};
 
 const App = () => {
   const { pathname } = useLocation();
@@ -42,6 +48,9 @@ const App = () => {
           >
             <Route index element={<AdminSummary />} />
             <Route path="productos" element={<AdminProducts />} />
+            <Route path="productos/nuevo" element={<AdminProductForm />} />
+            {/* La key reinicia el formulario si se pasa de un producto a otro */}
+            <Route path="productos/:id/editar" element={<EditProductRoute />} />
             <Route path="pedidos" element={<AdminOrders />} />
           </Route>
           <Route path="*" element={<NotFound />} />
