@@ -406,6 +406,11 @@
   color: var(--admin-delivered-text);
 }
 
+.admin-badge--cancelled {
+  background: var(--admin-danger-bg);
+  color: var(--admin-danger-text);
+}
+
 .admin-badge--default {
   background: var(--admin-bg);
   color: var(--admin-muted);

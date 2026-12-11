@@ -164,6 +164,11 @@
   color: var(--orders-delivered-text);
 }
 
+.order-card__status--cancelled {
+  background: var(--orders-danger-bg);
+  color: var(--orders-danger-text);
+}
+
 .order-card__status--default {
   background: var(--orders-mint-soft);
   color: var(--orders-ink);

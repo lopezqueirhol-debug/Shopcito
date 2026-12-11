@@ -11,6 +11,10 @@ const ORDER_STATUS_META = {
     label: 'Entregado',
     modifier: 'delivered',
   },
+  cancelado: {
+    label: 'Cancelado',
+    modifier: 'cancelled',
+  },
 };
 
 export const getOrderStatusMeta = (status) => {
