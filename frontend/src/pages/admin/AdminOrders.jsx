@@ -1,21 +1,28 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import StatusBadge from '../../components/admin/StatusBadge';
 import { getAdminOrders, isAuthError, updateAdminOrderStatus } from '../../services/adminService';
 import { formatOrderCode, formatOrderDate } from '../../utils/formatOrder';
 import { formatPrice } from '../../utils/formatPrice';
+import { getOrderStatusMeta } from '../../utils/orderStatus';
 
 const STATUS_FILTERS = [
   { key: 'todos', label: 'Todos' },
   { key: 'pendiente', label: 'Pendiente' },
   { key: 'enviado', label: 'Enviado' },
   { key: 'entregado', label: 'Entregado' },
+  { key: 'cancelado', label: 'Cancelado' },
 ];
 
-const NEXT_STATUS = {
-  pendiente: { status: 'enviado', label: 'Marcar enviado' },
-  enviado: { status: 'entregado', label: 'Marcar entregado' },
+const ORDER_STATUSES = ['pendiente', 'enviado', 'entregado', 'cancelado'];
+
+// Igual que en el backend, entregado y cancelado ya no cambian
+const ALLOWED_TRANSITIONS = {
+  pendiente: ['enviado', 'cancelado'],
+  enviado: ['entregado', 'cancelado'],
 };
+
+const formatOrderItems = (items) =>
+  items.map((item) => `${item.name} x${item.quantity}`).join(', ');
 
 const AdminOrders = () => {
   const navigate = useNavigate();
@@ -57,6 +64,7 @@ const AdminOrders = () => {
       pendiente: list.filter((order) => order.status === 'pendiente').length,
       enviado: list.filter((order) => order.status === 'enviado').length,
       entregado: list.filter((order) => order.status === 'entregado').length,
+      cancelado: list.filter((order) => order.status === 'cancelado').length,
     };
   }, [orders]);
 
@@ -66,8 +74,15 @@ const AdminOrders = () => {
     return orders.filter((order) => order.status === activeFilter);
   }, [orders, activeFilter]);
 
-  const handleAdvanceStatus = async (orderId, nextStatus) => {
+  const handleStatusChange = async (orderId, nextStatus) => {
     if (updatingId) return;
+    // Cancelar devuelve el stock y no se puede deshacer
+    if (
+      nextStatus === 'cancelado' &&
+      !window.confirm('¿Cancelar este pedido? No se puede deshacer.')
+    ) {
+      return;
+    }
     setActionError('');
     setUpdatingId(orderId);
     try {
@@ -141,13 +156,12 @@ const AdminOrders = () => {
                 <th>Productos</th>
                 <th>Total</th>
                 <th>Estado</th>
-                <th>Accion</th>
               </tr>
             </thead>
             <tbody>
               {filteredOrders.map((order) => {
-                const nextAction = NEXT_STATUS[order.status];
-                const isUpdating = updatingId === order.id;
+                const allowed = ALLOWED_TRANSITIONS[order.status] || [];
+                const { modifier } = getOrderStatusMeta(order.status);
                 return (
                   <tr key={order.id}>
                     <td>
@@ -158,26 +172,28 @@ const AdminOrders = () => {
                       <div className="admin-muted">{order.user?.email || ''}</div>
                     </td>
                     <td>{formatOrderDate(order.date)}</td>
-                    <td>{order.items.reduce((sum, item) => sum + item.quantity, 0)} uds.</td>
+                    <td className="admin-order-items">{formatOrderItems(order.items)}</td>
                     <td>
                       <strong>{formatPrice(order.total)}</strong>
                     </td>
                     <td>
-                      <StatusBadge status={order.status} />
-                    </td>
-                    <td>
-                      {nextAction ? (
-                        <button
-                          type="button"
-                          className="admin-btn admin-btn--secondary"
-                          disabled={Boolean(updatingId)}
-                          onClick={() => handleAdvanceStatus(order.id, nextAction.status)}
-                        >
-                          {isUpdating ? 'Guardando...' : nextAction.label}
-                        </button>
-                      ) : (
-                        <span className="admin-muted">Completado</span>
-                      )}
+                      <select
+                        className={`admin-status-select admin-badge--${modifier}`}
+                        aria-label={`Estado del pedido ${formatOrderCode(order.id)}`}
+                        value={order.status}
+                        disabled={allowed.length === 0 || Boolean(updatingId)}
+                        onChange={(event) => handleStatusChange(order.id, event.target.value)}
+                      >
+                        {ORDER_STATUSES.map((status) => (
+                          <option
+                            key={status}
+                            value={status}
+                            disabled={status !== order.status && !allowed.includes(status)}
+                          >
+                            {getOrderStatusMeta(status).label}
+                          </option>
+                        ))}
+                      </select>
                     </td>
                   </tr>
                 );

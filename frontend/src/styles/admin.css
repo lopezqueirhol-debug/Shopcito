@@ -612,3 +612,25 @@
   flex-wrap: wrap;
   gap: 12px;
 }
+
+/* Selector de estado con el color del badge */
+.admin-status-select {
+  min-height: 40px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-status-select:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.admin-order-items {
+  max-width: 320px;
+  color: var(--admin-muted);
+}
