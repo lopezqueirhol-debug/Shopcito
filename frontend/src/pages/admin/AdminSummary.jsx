@@ -12,6 +12,14 @@ const LOW_STOCK_LIMIT = 10;
 
 const shortDateFormatter = new Intl.DateTimeFormat('es-DO', { day: '2-digit', month: 'short' });
 
+// Arma 05 nov como en el mockup sin el guion ni el punto que agrega Intl
+const formatShortDate = (date) => {
+  const parts = shortDateFormatter.formatToParts(new Date(date));
+  const day = parts.find((part) => part.type === 'day')?.value;
+  const month = parts.find((part) => part.type === 'month')?.value.replace('.', '');
+  return `${day} ${month}`;
+};
+
 const buildSummary = (products, orders) => {
   // Los pedidos llegan del mas nuevo al mas viejo
   const oldestOrder = orders[orders.length - 1];
@@ -19,7 +27,7 @@ const buildSummary = (products, orders) => {
     totalProducts: products.length,
     outOfStock: products.filter((product) => product.stock === 0).length,
     totalOrders: orders.length,
-    firstOrderDate: oldestOrder ? shortDateFormatter.format(new Date(oldestOrder.date)) : '',
+    firstOrderDate: oldestOrder ? formatShortDate(oldestOrder.date) : '',
     pendingOrders: orders.filter((order) => order.status === 'pendiente').length,
     deliveredOrders: orders.filter((order) => order.status === 'entregado').length,
     recentOrders: orders.slice(0, RECENT_ORDERS_LIMIT),
