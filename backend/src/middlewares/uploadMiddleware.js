@@ -32,7 +32,8 @@ const upload = multer({ storage, fileFilter, limits: { fileSize: MAX_UPLOAD_SIZE
 
 // Borra una imagen de uploads, si ya no existe no es un error
 const deleteImage = async (filename) => {
-  if (!filename) return;
+  // Las imagenes del seed son URL externas y no viven en uploads
+  if (!filename || /^https?:\/\//i.test(filename)) return;
   try {
     // basename evita salir de la carpeta con rutas como ../
     await fs.promises.unlink(path.join(UPLOADS_DIR, path.basename(filename)));
