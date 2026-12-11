@@ -13,14 +13,16 @@ import AdminSummary from './pages/admin/AdminSummary';
 import AdminProducts from './pages/admin/AdminProducts';
 import AdminOrders from './pages/admin/AdminOrders';
 
+// El panel tiene su propio menu lateral y las pantallas de acceso van a pantalla completa
+const FULL_SCREEN_PATHS = ['/login', '/register'];
+
 const App = () => {
   const { pathname } = useLocation();
-  // El panel admin tiene su propio menu lateral
-  const isAdminRoute = pathname.startsWith('/admin');
+  const hasShopLayout = !pathname.startsWith('/admin') && !FULL_SCREEN_PATHS.includes(pathname);
 
   return (
     <div className="app-shell">
-      {!isAdminRoute && <Navbar />}
+      {hasShopLayout && <Navbar />}
       <div className="app-shell__content">
         <Routes>
           <Route path="/" element={<Catalog />} />
@@ -43,7 +45,7 @@ const App = () => {
           </Route>
         </Routes>
       </div>
-      {!isAdminRoute && <Footer />}
+      {hasShopLayout && <Footer />}
     </div>
   );
 };
