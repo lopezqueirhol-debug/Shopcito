@@ -73,9 +73,7 @@ const AdminOrders = () => {
     try {
       const data = await updateAdminOrderStatus(orderId, nextStatus);
       if (data?.order) {
-        setOrders((current) =>
-          current.map((order) => (order.id === orderId ? data.order : order))
-        );
+        setOrders((current) => current.map((order) => (order.id === orderId ? data.order : order)));
       }
     } catch (err) {
       if (isAuthError(err)) {

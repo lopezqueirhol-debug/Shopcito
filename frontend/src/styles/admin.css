@@ -26,7 +26,11 @@
   flex-wrap: wrap;
   background: var(--admin-bg);
   color: var(--admin-ink);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 15px;
   line-height: 1.5;
 }
