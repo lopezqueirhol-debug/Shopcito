@@ -5,6 +5,11 @@ const notFound = (req, res, next) => {
 
 // Manejador global, Express lo reconoce por tener 4 parametros
 const errorHandler = (err, req, res, next) => {
+  // Va primero porque express.json trae statusCode con mensaje en ingles
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ message: 'El cuerpo de la peticion no es JSON valido' });
+  }
+
   // Errores con codigo propio, por ejemplo los lanzados desde controladores
   if (err.statusCode) {
     return res.status(err.statusCode).json({ message: err.message });
