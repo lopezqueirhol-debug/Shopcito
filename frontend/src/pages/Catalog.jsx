@@ -3,12 +3,16 @@ import { useSearchParams } from 'react-router-dom';
 import CategoryFilter from '../components/CategoryFilter';
 import ProductCard from '../components/ProductCard';
 import SearchBar from '../components/SearchBar';
+import { useAuth } from '../context/useAuth';
+import { useCart } from '../context/useCart';
 import { getProducts } from '../services/productService';
 
 const Catalog = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const search = searchParams.get('buscar') ?? '';
   const category = searchParams.get('categoria') ?? '';
+  const { addItem } = useCart();
+  const { isAdmin } = useAuth();
 
   // Guarda la clave de la ultima respuesta para derivar el estado de carga
   const [result, setResult] = useState({ key: null, products: [], error: '' });
@@ -53,7 +57,12 @@ const Catalog = () => {
         <p className="catalog__count">{total === 1 ? '1 producto' : `${total} productos`}</p>
         <div className="catalog__grid">
           {result.products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard
+              key={product.id}
+              product={product}
+              // El admin no compra, sin handler el boton queda deshabilitado
+              onAddToCart={isAdmin ? undefined : addItem}
+            />
           ))}
         </div>
       </>
