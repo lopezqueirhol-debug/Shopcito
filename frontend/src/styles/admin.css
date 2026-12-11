@@ -55,35 +55,6 @@
   padding: 0 6px;
 }
 
-.admin-sidebar__logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: #ffffff;
-}
-
-.admin-sidebar__logo-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--admin-accent);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 18px;
-}
-
-.admin-sidebar__logo-text {
-  font-family: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
 .admin-sidebar__subtitle {
   font-size: 13px;
   color: #d1d5db;
