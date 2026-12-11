@@ -190,3 +190,43 @@ textarea {
     margin-left: 0;
   }
 }
+
+/* Pagina no encontrada */
+.not-found {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 32px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.not-found__code {
+  font-family: var(--font-display);
+  font-size: 120px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--shop-accent);
+}
+
+.not-found__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.not-found__text {
+  margin: 0;
+  max-width: 420px;
+  color: var(--shop-muted);
+  font-size: 17px;
+}
+
+.not-found__button {
+  margin-top: 8px;
+}

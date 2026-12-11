@@ -9,6 +9,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Cart from './pages/Cart';
 import MyOrders from './pages/MyOrders';
+import NotFound from './pages/NotFound';
 import AdminSummary from './pages/admin/AdminSummary';
 import AdminProducts from './pages/admin/AdminProducts';
 import AdminOrders from './pages/admin/AdminOrders';
@@ -43,6 +44,7 @@ const App = () => {
             <Route path="productos" element={<AdminProducts />} />
             <Route path="pedidos" element={<AdminOrders />} />
           </Route>
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
       {hasShopLayout && <Footer />}
