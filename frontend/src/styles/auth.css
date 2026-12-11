@@ -1,0 +1,137 @@
+/* Inicio de sesion y registro */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--shop-page-bg);
+}
+
+.auth-page__hero {
+  flex: 1 1 480px;
+  min-width: 0;
+  background: var(--shop-ink);
+  color: #fff;
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.auth-page__hero-body {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.auth-page__tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 360px;
+}
+
+.auth-page__tile {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+}
+
+.auth-page__hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+}
+
+.auth-page__hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.auth-page__hero-subtitle {
+  margin: 0;
+  color: #d1d5db;
+  font-size: 17px;
+}
+
+.auth-page__hero-note {
+  color: #d1d5db;
+  font-size: 14px;
+}
+
+.auth-page__panel {
+  flex: 1 1 480px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 32px;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-form__header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auth-form__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.auth-form__subtitle,
+.auth-form__switch {
+  margin: 0;
+  color: var(--shop-muted);
+}
+
+.auth-form__switch {
+  text-align: center;
+}
+
+.auth-form__switch a {
+  color: var(--shop-accent);
+  font-weight: 600;
+}
+
+.auth-form__error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--shop-danger-bg);
+  color: var(--shop-danger);
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .auth-page__hero {
+    padding: 32px 24px;
+  }
+
+  .auth-page__hero-title {
+    font-size: 30px;
+  }
+
+  .auth-page__panel {
+    padding: 40px 20px;
+  }
+}
