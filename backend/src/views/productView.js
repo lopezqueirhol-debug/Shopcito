@@ -1,4 +1,11 @@
 // Arma la URL completa de la imagen para que el frontend no dependa del host del backend
+const buildImageUrl = (image, req) => {
+  if (/^https?:\/\//i.test(image)) {
+    return image;
+  }
+  return `${req.protocol}://${req.get('host')}/uploads/${image}`;
+};
+
 const formatProduct = (product, req) => ({
   id: product._id.toString(),
   name: product.name,
@@ -6,7 +13,7 @@ const formatProduct = (product, req) => ({
   price: product.price,
   category: product.category,
   stock: product.stock,
-  imageUrl: `${req.protocol}://${req.get('host')}/uploads/${product.image}`,
+  imageUrl: buildImageUrl(product.image, req),
   createdAt: product.createdAt,
   updatedAt: product.updatedAt,
 });

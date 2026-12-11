@@ -5,6 +5,8 @@ const path = require('path');
 const connectDB = require('./config/db');
 const productRoutes = require('./routes/productRoutes');
 const authRoutes = require('./routes/authRoutes');
+const adminRoutes = require('./routes/adminRoutes');
+const orderRoutes = require('./routes/orderRoutes');
 const { notFound, errorHandler } = require('./middlewares/errorMiddleware');
 
 const app = express();
@@ -19,6 +21,8 @@ app.get('/', (req, res) => {
 
 app.use('/productos', productRoutes);
 app.use('/auth', authRoutes);
+app.use('/admin', adminRoutes);
+app.use('/pedidos', orderRoutes);
 
 // Deben ir al final, despues de todas las rutas
 app.use(notFound);

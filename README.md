@@ -35,10 +35,12 @@ shopcito/
 │       ├── app.js
 │       ├── config/
 │       ├── models/        (M: esquemas de Mongoose)
+│       ├── services/      (logica de negocio)
 │       ├── controllers/   (C: logica de cada ruta)
 │       ├── routes/        (URLs que llaman a los controladores)
 │       ├── middlewares/   (JWT, roles, validaciones)
-│       └── views/         (V: formato de las respuestas JSON)
+│       ├── views/         (V: formato de las respuestas JSON)
+│       └── utils/         (clases y funciones de apoyo)
 └── frontend/
     ├── package.json
     ├── vite.config.js
@@ -137,6 +139,7 @@ Abre la URL que muestra Vite (normalmente `http://localhost:5173`).
 | `GET`    | `/pedidos/mis-pedidos` | Historial del cliente            | Cliente |
 | `GET`    | `/pedidos`             | Listar todos los pedidos         | Admin   |
 | `PUT`    | `/pedidos/:id/estado`  | Cambiar el estado de un pedido   | Admin   |
+| `GET`    | `/admin/resumen`       | Resumen de productos y usuarios  | Admin   |
 
 ## Contribuir
 
