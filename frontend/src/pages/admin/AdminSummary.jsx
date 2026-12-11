@@ -1,42 +1,55 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { getAdminOrders, getAdminSummary, isAuthError } from '../../services/adminService';
+import { Link } from 'react-router-dom';
+import StatusBadge from '../../components/admin/StatusBadge';
+import { getAdminOrders } from '../../services/adminService';
+import { getProducts } from '../../services/productService';
+import { formatOrderCode, formatOrderDate } from '../../utils/formatOrder';
+import { formatPrice } from '../../utils/formatPrice';
+
+const RECENT_ORDERS_LIMIT = 4;
+// Mismo limite que usa la tarjeta del catalogo para avisar que quedan pocas unidades
+const LOW_STOCK_LIMIT = 10;
+
+const shortDateFormatter = new Intl.DateTimeFormat('es-DO', { day: '2-digit', month: 'short' });
+
+const buildSummary = (products, orders) => {
+  // Los pedidos llegan del mas nuevo al mas viejo
+  const oldestOrder = orders[orders.length - 1];
+  return {
+    totalProducts: products.length,
+    outOfStock: products.filter((product) => product.stock === 0).length,
+    totalOrders: orders.length,
+    firstOrderDate: oldestOrder ? shortDateFormatter.format(new Date(oldestOrder.date)) : '',
+    pendingOrders: orders.filter((order) => order.status === 'pendiente').length,
+    deliveredOrders: orders.filter((order) => order.status === 'entregado').length,
+    recentOrders: orders.slice(0, RECENT_ORDERS_LIMIT),
+    lowStock: products
+      .filter((product) => product.stock <= LOW_STOCK_LIMIT)
+      .sort((a, b) => a.stock - b.stock),
+  };
+};
 
 const AdminSummary = () => {
-  const navigate = useNavigate();
   const [summary, setSummary] = useState(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
     let cancelled = false;
 
-    Promise.all([getAdminSummary(), getAdminOrders()])
-      .then(([summaryData, ordersData]) => {
+    Promise.all([getProducts(), getAdminOrders()])
+      .then(([products, ordersData]) => {
         if (cancelled) return;
         const orders = Array.isArray(ordersData?.orders) ? ordersData.orders : [];
-        const pendingOrders = orders.filter((order) => order.status === 'pendiente').length;
-        setSummary({
-          totalProducts: summaryData?.totalProducts ?? 0,
-          totalUsers: summaryData?.totalUsers ?? 0,
-          totalOrders: orders.length,
-          pendingOrders,
-        });
+        setSummary(buildSummary(Array.isArray(products) ? products : [], orders));
       })
       .catch((err) => {
-        if (cancelled) return;
-        if (isAuthError(err)) {
-          localStorage.removeItem('token');
-          localStorage.removeItem('user');
-          navigate('/login', { replace: true });
-          return;
-        }
-        setError(err.message || 'No se pudo cargar el resumen');
+        if (!cancelled) setError(err.message || 'No se pudo cargar el resumen');
       });
 
     return () => {
       cancelled = true;
     };
-  }, [navigate]);
+  }, []);
 
   const loading = summary === null && !error;
 
@@ -63,36 +76,108 @@ const AdminSummary = () => {
             <article className="admin-kpi-card">
               <span className="admin-kpi-card__label">Productos</span>
               <span className="admin-kpi-card__value">{summary.totalProducts}</span>
-              <span className="admin-kpi-card__note">Catalogo registrado</span>
+              <span className="admin-kpi-card__note">{summary.outOfStock} sin existencias</span>
             </article>
             <article className="admin-kpi-card">
               <span className="admin-kpi-card__label">Pedidos</span>
               <span className="admin-kpi-card__value">{summary.totalOrders}</span>
-              <span className="admin-kpi-card__note">Historial total</span>
+              <span className="admin-kpi-card__note">
+                {summary.firstOrderDate ? `Desde el ${summary.firstOrderDate}` : 'Sin pedidos aun'}
+              </span>
             </article>
             <article className="admin-kpi-card">
               <span className="admin-kpi-card__label">Pendientes</span>
               <span className="admin-kpi-card__value">{summary.pendingOrders}</span>
-              <span className="admin-kpi-card__note">Por despachar</span>
+              <span className="admin-kpi-card__note">Por enviar</span>
             </article>
             <article className="admin-kpi-card">
-              <span className="admin-kpi-card__label">Usuarios</span>
-              <span className="admin-kpi-card__value">{summary.totalUsers}</span>
-              <span className="admin-kpi-card__note">Cuentas activas</span>
+              <span className="admin-kpi-card__label">Entregados</span>
+              <span className="admin-kpi-card__value">{summary.deliveredOrders}</span>
+              <span className="admin-kpi-card__note">Completados</span>
             </article>
           </div>
 
-          <section className="admin-card">
-            <h2 className="admin-section-title">Accesos rapidos</h2>
-            <div className="admin-quick-links">
-              <Link to="/admin/productos" className="admin-btn admin-btn--primary">
-                Ver productos
-              </Link>
-              <Link to="/admin/pedidos" className="admin-btn admin-btn--secondary">
-                Gestionar pedidos
-              </Link>
-            </div>
-          </section>
+          <div className="admin-summary-grid">
+            <section className="admin-card">
+              <div className="admin-card__header">
+                <h2 className="admin-section-title">Pedidos recientes</h2>
+                <Link to="/admin/pedidos" className="admin-card__link">
+                  Ver todos
+                </Link>
+              </div>
+              {summary.recentOrders.length === 0 ? (
+                <p className="admin-muted">Todavia no hay pedidos.</p>
+              ) : (
+                <div className="admin-table-wrap">
+                  <table className="admin-table">
+                    <thead>
+                      <tr>
+                        <th>Pedido</th>
+                        <th>Cliente</th>
+                        <th>Fecha</th>
+                        <th className="admin-table__numeric">Total</th>
+                        <th>Estado</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {summary.recentOrders.map((order) => (
+                        <tr key={order.id}>
+                          <td>
+                            <strong>{formatOrderCode(order.id)}</strong>
+                          </td>
+                          <td>{order.user?.name || 'Cliente'}</td>
+                          <td>{formatOrderDate(order.date)}</td>
+                          <td className="admin-table__numeric">{formatPrice(order.total)}</td>
+                          <td>
+                            <StatusBadge status={order.status} />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+
+            <section className="admin-card">
+              <div className="admin-card__header">
+                <h2 className="admin-section-title">Poco stock</h2>
+              </div>
+              {summary.lowStock.length === 0 ? (
+                <p className="admin-muted">Todos los productos tienen stock suficiente.</p>
+              ) : (
+                <table className="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Producto</th>
+                      <th className="admin-table__numeric">Stock</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {summary.lowStock.map((product) => (
+                      <tr key={product.id}>
+                        <td>
+                          <Link
+                            to={`/admin/productos/${product.id}/editar`}
+                            className="admin-card__link"
+                          >
+                            {product.name}
+                          </Link>
+                        </td>
+                        <td className="admin-table__numeric">
+                          {product.stock === 0 ? (
+                            <span className="admin-stock-out">0 · Agotado</span>
+                          ) : (
+                            product.stock
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </section>
+          </div>
         </>
       )}
     </>

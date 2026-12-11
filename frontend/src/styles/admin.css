@@ -634,3 +634,38 @@
   max-width: 320px;
   color: var(--admin-muted);
 }
+
+/* Tablas del resumen */
+.admin-summary-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.admin-summary-grid > .admin-card:first-child {
+  flex: 2 1 520px;
+  min-width: 0;
+}
+
+.admin-summary-grid > .admin-card:last-child {
+  flex: 1 1 280px;
+}
+
+.admin-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin-card__header .admin-section-title {
+  margin: 0;
+}
+
+.admin-card__link {
+  color: var(--admin-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
