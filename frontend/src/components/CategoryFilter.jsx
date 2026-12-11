@@ -1,19 +1,24 @@
 import { PRODUCT_CATEGORIES } from '../config/productCategories';
 
+// Botones en forma de pildora como en el mockup, "Todos" quita el filtro
 const CategoryFilter = ({ value, onChange }) => {
+  const options = [{ value: '', label: 'Todos' }, ...PRODUCT_CATEGORIES];
+
   return (
-    <div className="category-filter">
-      <label htmlFor="category-select" className="category-filter__label">
-        Categoria
-      </label>
-      <select id="category-select" value={value} onChange={(event) => onChange(event.target.value)}>
-        <option value="">Todas las categorias</option>
-        {PRODUCT_CATEGORIES.map((category) => (
-          <option key={category.value} value={category.value}>
-            {category.label}
-          </option>
-        ))}
-      </select>
+    <div className="category-filter" role="group" aria-label="Filtrar por categoria">
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          className={`category-filter__button${
+            option.value === value ? ' category-filter__button--active' : ''
+          }`}
+          aria-pressed={option.value === value}
+          onClick={() => onChange(option.value)}
+        >
+          {option.label}
+        </button>
+      ))}
     </div>
   );
 };
