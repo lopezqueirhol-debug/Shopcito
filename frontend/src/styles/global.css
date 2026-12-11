@@ -1,5 +1,7 @@
 /* Catalogo */
-.catalog {
+/* Variables compartidas por el catalogo y el detalle */
+.catalog,
+.product-detail {
   --color-accent: #0f766e;
   --color-ink: #111827;
   --color-muted: #4b5563;
@@ -7,7 +9,9 @@
   --color-control-border: #89aba5;
   --color-soft: #e6f6f4;
   --color-danger: #8a1c1c;
+}
 
+.catalog {
   max-width: 1200px;
   margin: 0 auto;
   padding: 40px 32px 64px;
