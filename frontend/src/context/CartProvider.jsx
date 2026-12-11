@@ -59,10 +59,12 @@ export const CartProvider = ({ children }) => {
     }
   }, [items]);
 
-  const addItem = (product) => {
+  // La cantidad es opcional para que la tarjeta agregue de a una y el detalle varias
+  const addItem = (product, quantity = 1) => {
     if (!product || typeof product.id !== 'string' || !product.id.trim()) return;
     const stock = Number(product.stock);
     if (!Number.isInteger(stock) || stock < 1) return;
+    if (!Number.isInteger(quantity) || quantity < 1) return;
 
     const productId = product.id.trim();
 
@@ -70,8 +72,8 @@ export const CartProvider = ({ children }) => {
       const existing = current.find((item) => item.productId === productId);
       if (existing) {
         return current.map((item) =>
-          item.productId === productId && item.quantity < stock
-            ? { ...item, stock, quantity: item.quantity + 1 }
+          item.productId === productId
+            ? { ...item, stock, quantity: Math.min(item.quantity + quantity, stock) }
             : item
         );
       }
@@ -84,7 +86,7 @@ export const CartProvider = ({ children }) => {
           price: Number(product.price),
           imageUrl: typeof product.imageUrl === 'string' ? product.imageUrl : '',
           stock,
-          quantity: 1,
+          quantity: Math.min(quantity, stock),
         },
       ];
     });
