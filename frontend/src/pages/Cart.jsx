@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import CartItem from '../components/CartItem';
 import CartSummary from '../components/CartSummary';
 import OrderConfirmation from '../components/OrderConfirmation';
+import { useAuth } from '../context/useAuth';
 import { useCart } from '../context/useCart';
 import { createOrder, isSessionError } from '../services/orderService';
 import '../styles/orderTheme.css';
@@ -10,6 +11,7 @@ import '../styles/cart.css';
 
 const Cart = () => {
   const { items, updateQuantity, removeItem, clearCart, total, itemCount } = useCart();
+  const { isAuthenticated, isAdmin } = useAuth();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [needsLogin, setNeedsLogin] = useState(false);
@@ -18,10 +20,15 @@ const Cart = () => {
   const handleConfirm = async () => {
     if (submitting || items.length === 0) return;
 
-    const token = localStorage.getItem('token');
-    if (!token) {
+    if (!isAuthenticated) {
       setError('Inicia sesion para realizar tu pedido');
       setNeedsLogin(true);
+      return;
+    }
+
+    // Solo los clientes pueden crear pedidos en el backend
+    if (isAdmin) {
+      setError('El administrador no puede realizar pedidos');
       return;
     }
 
@@ -79,7 +86,7 @@ const Cart = () => {
           <div className="cart-alert" role="alert">
             <span>{error}</span>
             {needsLogin && (
-              <Link to="/login" className="cart-alert__link">
+              <Link to="/login" state={{ from: '/cart' }} className="cart-alert__link">
                 Iniciar sesion
               </Link>
             )}
