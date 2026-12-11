@@ -7,6 +7,7 @@ const decimalFormatter = new Intl.NumberFormat('es-DO', {
 
 // Muestra RD$ 3,490 y deja los centavos solo cuando el precio los tiene
 export const formatPrice = (value) => {
-  const formatter = Number.isInteger(value) ? wholeFormatter : decimalFormatter;
-  return `RD$ ${formatter.format(value)}`;
+  const amount = Number.isFinite(Number(value)) ? Number(value) : 0;
+  const formatter = Number.isInteger(amount) ? wholeFormatter : decimalFormatter;
+  return `RD$ ${formatter.format(amount)}`;
 };
