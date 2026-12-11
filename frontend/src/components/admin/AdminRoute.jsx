@@ -1,23 +1,16 @@
-import { Navigate } from 'react-router-dom';
-
-const getStoredUser = () => {
-  try {
-    const raw = localStorage.getItem('user');
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-};
+import { Navigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../../context/useAuth';
 
 const AdminRoute = ({ children }) => {
-  const token = localStorage.getItem('token');
-  const user = getStoredUser();
+  const location = useLocation();
+  const { isAuthenticated, isAdmin } = useAuth();
 
-  if (!token) {
-    return <Navigate to="/login" replace />;
+  // Guarda la ruta para volver al panel despues de iniciar sesion
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   }
 
-  if (user && user.role !== 'admin') {
+  if (!isAdmin) {
     return <Navigate to="/" replace />;
   }
 
