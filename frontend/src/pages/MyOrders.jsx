@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import OrderCard from '../components/OrderCard';
+import { useAuth } from '../context/useAuth';
 import { getMyOrders, isSessionError } from '../services/orderService';
 import '../styles/orderTheme.css';
 import '../styles/myOrders.css';
@@ -8,13 +9,14 @@ import '../styles/myOrders.css';
 const MISSING_SESSION_MESSAGE = 'Inicia sesion para ver tus pedidos';
 
 const MyOrders = () => {
+  const { isAuthenticated } = useAuth();
   const [orders, setOrders] = useState(null);
-  const [error, setError] = useState(() =>
-    localStorage.getItem('token') ? '' : MISSING_SESSION_MESSAGE
-  );
+  const [requestError, setRequestError] = useState('');
+  // Sin sesion no se pide nada y el aviso se deriva del contexto
+  const error = isAuthenticated ? requestError : MISSING_SESSION_MESSAGE;
 
   useEffect(() => {
-    if (!localStorage.getItem('token')) return undefined;
+    if (!isAuthenticated) return undefined;
 
     let cancelled = false;
 
@@ -26,14 +28,14 @@ const MyOrders = () => {
       })
       .catch((err) => {
         if (!cancelled) {
-          setError(err.message || 'No se pudieron cargar tus pedidos');
+          setRequestError(err.message || 'No se pudieron cargar tus pedidos');
         }
       });
 
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [isAuthenticated]);
 
   const loading = orders === null && !error;
   const needsLogin = error === MISSING_SESSION_MESSAGE || isSessionError(error);
@@ -52,7 +54,7 @@ const MyOrders = () => {
           <div className="my-orders-alert" role="alert">
             <p className="my-orders-alert__text">{error}</p>
             {needsLogin && (
-              <Link to="/login" className="my-orders-alert__cta">
+              <Link to="/login" state={{ from: '/my-orders' }} className="my-orders-alert__cta">
                 Iniciar sesion
               </Link>
             )}
