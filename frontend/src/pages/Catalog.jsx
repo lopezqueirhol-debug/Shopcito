@@ -47,27 +47,34 @@ const Catalog = () => {
     if (result.products.length === 0) {
       return <p className="catalog__message">No hay productos que coincidan con la busqueda</p>;
     }
+    const total = result.products.length;
     return (
-      <div className="catalog__grid">
-        {result.products.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
+      <>
+        <p className="catalog__count">{total === 1 ? '1 producto' : `${total} productos`}</p>
+        <div className="catalog__grid">
+          {result.products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </>
     );
   };
 
   return (
     <main className="catalog">
-      <h1 className="catalog__title">Catalogo de productos</h1>
-      <div className="catalog__filters">
+      <div className="catalog__header">
+        <div>
+          <h1 className="catalog__title">Catalogo</h1>
+          <p className="catalog__subtitle">Encuentra lo que necesitas y agregalo a tu carrito.</p>
+        </div>
         {/* La key reinicia el texto cuando la URL cambia con el boton atras */}
         <SearchBar
           key={search}
           initialValue={search}
           onSearch={(text) => updateFilter('buscar', text)}
         />
-        <CategoryFilter value={category} onChange={(value) => updateFilter('categoria', value)} />
       </div>
+      <CategoryFilter value={category} onChange={(value) => updateFilter('categoria', value)} />
       {renderContent()}
     </main>
   );
