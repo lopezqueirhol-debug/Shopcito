@@ -1,0 +1,232 @@
+/* Base y estructura comun de la tienda */
+:root {
+  --shop-accent: #0f766e;
+  --shop-accent-hover: #0d625c;
+  --shop-ink: #111827;
+  --shop-muted: #4b5563;
+  --shop-page-bg: #f4f7f6;
+  --shop-soft: #e6f6f4;
+  --shop-border: #bdcec9;
+  --shop-header-border: #a8c8c2;
+  --shop-control-border: #89aba5;
+  --shop-danger: #8a1c1c;
+  --shop-danger-bg: #f8dedb;
+  --font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--shop-page-bg);
+  color: var(--shop-ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Header y footer quedan fijos arriba y abajo aunque la pagina sea corta */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell__content {
+  flex: 1 1 auto;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--shop-ink);
+}
+
+.brand-logo--light {
+  color: #fff;
+}
+
+.brand-logo__mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--shop-accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo__text {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.site-header {
+  background: var(--shop-soft);
+  border-bottom: 1px solid var(--shop-header-border);
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.06);
+}
+
+.site-header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+.site-header__nav,
+.site-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.site-header__actions {
+  margin-left: auto;
+  gap: 8px;
+}
+
+.site-header__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--shop-ink);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.site-header__link:hover {
+  background: rgba(15, 118, 110, 0.08);
+}
+
+.site-header__link--active,
+.site-header__link--active:hover {
+  background: var(--shop-accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.site-header__link--strong {
+  font-weight: 600;
+}
+
+.site-header__link--outlined {
+  border-color: var(--shop-control-border);
+}
+
+.site-header__badge {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--shop-ink);
+  color: #fff;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.site-header__user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  color: var(--shop-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--shop-border);
+  background: #fff;
+}
+
+.site-footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--shop-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .site-header__inner,
+  .site-footer__inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .site-header__actions {
+    margin-left: 0;
+  }
+}
+
+/* Pagina no encontrada */
+.not-found {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 32px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.not-found__code {
+  font-family: var(--font-display);
+  font-size: 120px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--shop-accent);
+}
+
+.not-found__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.not-found__text {
+  margin: 0;
+  max-width: 420px;
+  color: var(--shop-muted);
+  font-size: 17px;
+}
+
+.not-found__button {
+  margin-top: 8px;
+}

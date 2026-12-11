@@ -6,12 +6,12 @@ Los clientes pueden explorar el catalogo, agregar productos al carrito, realizar
 
 ## Integrantes
 
-| Integrante         | Matrícula  | Módulo encargado                        |
-| :----------------- | :--------- | :-------------------------------------- |
-| Stephen Reynoso    | 2025-2009  | Autenticación y usuarios                |
-| Sebastian Ferreras | 2025-1987  | Productos y catálogo                    |
-| Queirhol Lopez     | 20205-1986 | Carrito y pedidos                       |
-| Yeudy Diaz         | 2025-2001  | Panel de administración y documentación |
+| Integrante         | Matricula | Modulo encargado                        |
+| :----------------- | :-------- | :-------------------------------------- |
+| Stephen Reynoso    | 2025-2009 | Autenticacion y usuarios                |
+| Sebastian Ferreras | 2025-1987 | Productos y catalogo                    |
+| Queirhol Lopez     | 2025-1986 | Carrito y pedidos                       |
+| Yeudy Diaz         | 2025-2001 | Panel de administracion y documentacion |
 
 ## Tecnologias
 
@@ -35,25 +35,28 @@ shopcito/
 │       ├── app.js
 │       ├── config/
 │       ├── models/        (M: esquemas de Mongoose)
+│       ├── services/      (logica de negocio)
 │       ├── controllers/   (C: logica de cada ruta)
 │       ├── routes/        (URLs que llaman a los controladores)
 │       ├── middlewares/   (JWT, roles, validaciones)
-│       └── views/         (V: formato de las respuestas JSON)
+│       ├── views/         (V: formato de las respuestas JSON)
+│       └── utils/         (clases y funciones de apoyo)
 └── frontend/
     ├── package.json
+    ├── .env.example
     ├── vite.config.js
     ├── index.html
     ├── dist/            (generado por npm run build, no se versiona)
     └── src/
         ├── main.jsx
         ├── App.jsx
+        ├── config/
         ├── components/
         ├── pages/
         ├── context/
         ├── services/
-        │   └── api.js
+        ├── utils/
         └── styles/
-            └── global.css
 ```
 
 ## Requisitos previos
@@ -65,8 +68,8 @@ shopcito/
 ## Instalacion
 
 ```bash
-git clone https://github.com/<su-usuario>/shopcito.git
-cd shopcito
+git clone https://github.com/lopezqueirhol-debug/Shopcito.git
+cd Shopcito
 ```
 
 ### 1. Configurar el backend
@@ -93,7 +96,7 @@ Con el `.env` configurado y MongoDB corriendo, ejecuta desde `backend/`:
 npm run seed
 ```
 
-Este comando borra los datos anteriores y crea productos de prueba, un administrador y un cliente.
+Este comando borra los datos anteriores y crea 11 productos de prueba, un administrador, un cliente y un pedido de ejemplo.
 
 ### 3. Ejecutar el backend
 
@@ -101,7 +104,7 @@ Este comando borra los datos anteriores y crea productos de prueba, un administr
 npm run dev
 ```
 
-Debe aparecer `MongoDB conectado` y `Servidor en http://localhost:5000`.
+Debe aparecer `MongoDB conectado` y `Servidor corriendo en http://localhost:5000`.
 
 ### 4. Ejecutar el frontend
 
@@ -110,10 +113,11 @@ En otra terminal, desde la raiz del proyecto:
 ```bash
 cd frontend
 npm install
+cp .env.example .env
 npm run dev
 ```
 
-Abre la URL que muestra Vite (normalmente `http://localhost:5173`).
+Por defecto `frontend/.env` apunta a `VITE_API_URL=http://localhost:5000`. Abre la URL que muestra Vite (normalmente `http://localhost:5173`).
 
 ## Credenciales de prueba
 
@@ -137,6 +141,7 @@ Abre la URL que muestra Vite (normalmente `http://localhost:5173`).
 | `GET`    | `/pedidos/mis-pedidos` | Historial del cliente            | Cliente |
 | `GET`    | `/pedidos`             | Listar todos los pedidos         | Admin   |
 | `PUT`    | `/pedidos/:id/estado`  | Cambiar el estado de un pedido   | Admin   |
+| `GET`    | `/admin/resumen`       | Resumen de productos y usuarios  | Admin   |
 
 ## Contribuir
 

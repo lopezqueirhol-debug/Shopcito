@@ -138,7 +138,8 @@ La plantilla esta en `.github/pull_request_template.md` y se llena en cada PR. I
 
 ## Estructura y nombres
 
-- Backend: `src/` contiene `config`, `models`, `controllers`, `routes`, `middlewares` y `views`. `uploads/` y `seed.js` quedan en la raiz de `backend/`.
+- Backend: `src/` contiene `config`, `models`, `services`, `controllers`, `routes`, `middlewares`, `views` y `utils`. `uploads/` y `seed.js` quedan en la raiz de `backend/`.
+- `services/` concentra la logica de negocio y `utils/` las clases y funciones de apoyo. Los controladores solo reciben la peticion y responden.
 - Frontend: `src/` contiene `components`, `pages`, `context`, `services` y `styles`.
 - Modelos, controladores, rutas y vistas con sufijo claro: `Usuario.js`, `productController.js`, `pedidoRoutes.js`, `usuarioView.js`.
 - Variables, funciones y clases en ingles con `camelCase` (variables y funciones) y `PascalCase` (clases y componentes de React).

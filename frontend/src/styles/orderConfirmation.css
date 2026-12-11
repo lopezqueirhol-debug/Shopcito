@@ -1,0 +1,112 @@
+.order-confirmation {
+  min-height: calc(100vh - 64px);
+  background: var(--orders-page-bg);
+  color: var(--orders-ink);
+  padding: 2.5rem 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.order-confirmation__card {
+  width: 100%;
+  max-width: 560px;
+  padding: 2rem;
+  background: var(--orders-surface);
+  border: 1px solid var(--orders-border);
+  border-radius: 16px;
+  box-shadow: var(--orders-shadow);
+}
+
+.order-confirmation__badge {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  background: var(--orders-mint-soft);
+  color: var(--orders-accent);
+  border: 1px solid var(--orders-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.order-confirmation__title {
+  margin: 0 0 0.4rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--orders-ink);
+}
+
+.order-confirmation__message {
+  margin: 0 0 1.5rem;
+  color: var(--orders-muted);
+}
+
+.order-confirmation__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--orders-divider);
+}
+
+.order-confirmation__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--orders-divider);
+  font-size: 0.95rem;
+}
+
+.order-confirmation__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 1rem 0 1.5rem;
+  font-size: 1.15rem;
+  color: var(--orders-ink);
+}
+
+.order-confirmation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.order-confirmation__primary,
+.order-confirmation__secondary {
+  flex: 1 1 180px;
+  text-align: center;
+  padding: 0.8rem 1.25rem;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.order-confirmation__primary {
+  background: var(--orders-accent);
+  color: #ffffff;
+}
+
+.order-confirmation__primary:hover {
+  background: var(--orders-accent-hover);
+}
+
+.order-confirmation__secondary {
+  border: 1px solid var(--orders-border-strong);
+  background: var(--orders-surface);
+  color: var(--orders-ink);
+}
+
+.order-confirmation__secondary:hover {
+  background: var(--orders-mint-soft);
+}
+
+.order-confirmation__primary:focus-visible,
+.order-confirmation__secondary:focus-visible {
+  outline: 2px solid var(--orders-accent);
+  outline-offset: 2px;
+}
