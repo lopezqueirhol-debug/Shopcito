@@ -669,3 +669,9 @@
   font-weight: 600;
   text-decoration: none;
 }
+
+/* Las tablas del resumen son angostas, se evita partir fechas y montos */
+.admin-summary-grid .admin-table td,
+.admin-summary-grid .admin-table th {
+  white-space: nowrap;
+}
