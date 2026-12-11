@@ -357,3 +357,50 @@
   background: #fff;
   color: var(--color-ink);
 }
+
+/* Selector de cantidad */
+.quantity-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quantity-selector__label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.quantity-selector__controls {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  border: 1px solid var(--color-control-border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.quantity-selector__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.quantity-selector__button:disabled {
+  color: var(--color-muted);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.quantity-selector__value {
+  min-width: 32px;
+  text-align: center;
+  font-weight: 600;
+}
