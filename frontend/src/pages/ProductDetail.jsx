@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import QuantitySelector from '../components/QuantitySelector';
 import RelatedProducts from '../components/RelatedProducts';
 import { PRODUCT_CATEGORIES } from '../config/productCategories';
+import { useAuth } from '../context/useAuth';
+import { useCart } from '../context/useCart';
 import { getProductById } from '../services/productService';
 import { formatPrice } from '../utils/formatPrice';
 
@@ -66,11 +68,24 @@ const ProductDetail = () => {
 // Separado para reiniciar la cantidad al cambiar de producto
 const ProductInfo = ({ product }) => {
   const [quantity, setQuantity] = useState(1);
+  const [addedQuantity, setAddedQuantity] = useState(0);
+  const { addItem, items } = useCart();
+  const { isAdmin } = useAuth();
+  // Lo que ya esta en el carrito cuenta contra el stock disponible
+  const inCart = items.find((item) => item.productId === product.id)?.quantity ?? 0;
+  const available = Math.max(product.stock - inCart, 0);
   const isOutOfStock = product.stock === 0;
   // Si la categoria no esta en la lista se muestra el valor tal cual
   const categoryLabel =
     PRODUCT_CATEGORIES.find((category) => category.value === product.category)?.label ??
     product.category;
+
+  const handleAddToCart = () => {
+    const amount = Math.min(quantity, available);
+    addItem(product, amount);
+    setAddedQuantity(amount);
+    setQuantity(1);
+  };
 
   return (
     <>
@@ -86,19 +101,36 @@ const ProductInfo = ({ product }) => {
           <span className="product-detail__stock">
             {isOutOfStock ? 'Sin existencias' : `Disponible · ${product.stock} en existencia`}
           </span>
-          {!isOutOfStock && (
-            <QuantitySelector value={quantity} max={product.stock} onChange={setQuantity} />
+          {available > 0 && (
+            <QuantitySelector
+              value={Math.min(quantity, available)}
+              max={available}
+              onChange={setQuantity}
+            />
           )}
           <div className="product-detail__actions">
-            {/* Queirhol conecta addToCart desde CartContext con product y quantity */}
-            {/* Debe seguir deshabilitado si no hay stock */}
-            <button type="button" className="product-detail__button" disabled>
+            <button
+              type="button"
+              className="product-detail__button"
+              disabled={isOutOfStock || isAdmin || available === 0}
+              onClick={handleAddToCart}
+            >
               {isOutOfStock ? 'Agotado' : 'Agregar al carrito'}
             </button>
             <Link to="/cart" className="product-detail__link">
               Ir al carrito
             </Link>
           </div>
+          {addedQuantity > 0 && (
+            <p className="product-detail__notice" role="status">
+              {addedQuantity === 1
+                ? 'Se agrego 1 unidad al carrito'
+                : `Se agregaron ${addedQuantity} unidades al carrito`}
+            </p>
+          )}
+          {!isOutOfStock && available === 0 && (
+            <p className="product-detail__notice">Ya tienes todo el stock en tu carrito</p>
+          )}
         </div>
       </div>
       <RelatedProducts productId={product.id} category={product.category} />
