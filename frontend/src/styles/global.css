@@ -461,3 +461,10 @@
 .related-card__price {
   font-weight: 600;
 }
+
+.product-detail__notice {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 14px;
+  font-weight: 600;
+}

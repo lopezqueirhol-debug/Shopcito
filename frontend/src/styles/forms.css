@@ -1,0 +1,83 @@
+/* Campos y botones compartidos por la tienda y el panel */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field__label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-field__input {
+  height: 46px;
+  width: 100%;
+  border: 1px solid #93b5af;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 15px;
+  background: #fff;
+  color: var(--shop-ink);
+}
+
+.form-field__input:focus {
+  outline: 2px solid var(--shop-accent);
+  outline-offset: 1px;
+}
+
+.form-field__input--textarea {
+  height: auto;
+  min-height: 120px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.form-field__hint {
+  font-size: 13px;
+  color: var(--shop-muted);
+}
+
+.form-field__hint--error {
+  color: var(--shop-danger);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button--primary {
+  background: var(--shop-accent);
+  color: #fff;
+  border: 1px solid var(--shop-accent);
+  box-shadow: 0 1px 3px rgba(15, 118, 110, 0.28);
+}
+
+.button--primary:hover:not(:disabled) {
+  background: var(--shop-accent-hover);
+}
+
+.button--secondary {
+  background: #fff;
+  color: var(--shop-ink);
+  border: 1px solid var(--shop-control-border);
+}
+
+.button--block {
+  width: 100%;
+}

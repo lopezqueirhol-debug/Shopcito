@@ -1,6 +1,10 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatPrice } from '../utils/formatPrice';
 import { PRODUCT_CATEGORIES } from '../config/productCategories';
+
+// Tiempo que se muestra el aviso de agregado
+const ADDED_FEEDBACK_MS = 1500;
 
 // Desde este stock se avisa cuantas unidades quedan
 const LOW_STOCK_LIMIT = 10;
@@ -13,6 +17,18 @@ const getStockLabel = (stock) => {
 
 const ProductCard = ({ product, onAddToCart }) => {
   const isOutOfStock = product.stock === 0;
+  const [isAdded, setIsAdded] = useState(false);
+
+  useEffect(() => {
+    if (!isAdded) return undefined;
+    const timer = setTimeout(() => setIsAdded(false), ADDED_FEEDBACK_MS);
+    return () => clearTimeout(timer);
+  }, [isAdded]);
+
+  const handleAddToCart = () => {
+    onAddToCart(product);
+    setIsAdded(true);
+  };
   // Si la categoria no esta en la lista se muestra el valor tal cual
   const categoryLabel =
     PRODUCT_CATEGORIES.find((category) => category.value === product.category)?.label ??
@@ -40,14 +56,13 @@ const ProductCard = ({ product, onAddToCart }) => {
         </span>
         <div className="product-card__footer">
           <span className="product-card__price">{formatPrice(product.price)}</span>
-          {/* Queirhol conecta addToCart desde CartContext y lo pasa como onAddToCart */}
           <button
             type="button"
             className="product-card__button"
             disabled={isOutOfStock || !onAddToCart}
-            onClick={() => onAddToCart(product)}
+            onClick={handleAddToCart}
           >
-            {isOutOfStock ? 'Agotado' : 'Agregar al carrito'}
+            {isOutOfStock ? 'Agotado' : isAdded ? 'Agregado' : 'Agregar al carrito'}
           </button>
         </div>
       </div>

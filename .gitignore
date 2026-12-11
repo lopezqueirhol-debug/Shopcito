@@ -1,3 +1,6 @@
 node_modules/
 .env
 dist/
+# Fotos subidas desde el panel, solo se versiona la carpeta
+backend/uploads/*
+!backend/uploads/.gitkeep

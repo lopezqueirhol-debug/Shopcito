@@ -51,7 +51,7 @@ const orderSchema = new mongoose.Schema({
   status: {
     type: String,
     enum: {
-      values: ['pendiente', 'enviado', 'entregado'],
+      values: ['pendiente', 'enviado', 'entregado', 'cancelado'],
       message: 'Estado de pedido no valido',
     },
     default: 'pendiente',

@@ -55,35 +55,6 @@
   padding: 0 6px;
 }
 
-.admin-sidebar__logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: #ffffff;
-}
-
-.admin-sidebar__logo-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--admin-accent);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 18px;
-}
-
-.admin-sidebar__logo-text {
-  font-family: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
 .admin-sidebar__subtitle {
   font-size: 13px;
   color: #d1d5db;
@@ -406,6 +377,11 @@
   color: var(--admin-delivered-text);
 }
 
+.admin-badge--cancelled {
+  background: var(--admin-danger-bg);
+  color: var(--admin-danger-text);
+}
+
 .admin-badge--default {
   background: var(--admin-bg);
   color: var(--admin-muted);
@@ -447,4 +423,255 @@
   .admin-main {
     padding: 24px 16px 40px;
   }
+}
+
+/* Busqueda, filtros y acciones de la tabla de productos */
+.admin-btn {
+  gap: 8px;
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-input {
+  height: 46px;
+  width: 100%;
+  border: 1px solid #93b5af;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 15px;
+  background: #fff;
+  color: var(--admin-ink);
+  box-sizing: border-box;
+}
+
+.admin-input:focus {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 1px;
+}
+
+.admin-toolbar__select {
+  width: 220px;
+}
+
+.admin-search {
+  position: relative;
+  flex: 1 1 300px;
+  max-width: 420px;
+}
+
+.admin-search__icon {
+  position: absolute;
+  left: 14px;
+  top: 13px;
+  color: var(--admin-muted);
+}
+
+.admin-search__input {
+  padding-left: 44px;
+}
+
+.admin-table__numeric {
+  text-align: right;
+}
+
+.admin-table thead th.admin-table__numeric {
+  text-align: right;
+}
+
+.admin-table--products {
+  min-width: 820px;
+}
+
+.admin-stock-out {
+  color: var(--admin-danger-text);
+  font-weight: 600;
+}
+
+.admin-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.admin-icon-btn {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid #a7c3be;
+  background: #fff;
+  color: var(--admin-ink);
+  cursor: pointer;
+}
+
+.admin-icon-btn--danger {
+  color: var(--admin-danger-text);
+}
+
+.admin-icon-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Formulario de nuevo producto y editar producto */
+.admin-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--admin-muted);
+  text-decoration: none;
+}
+
+.admin-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.admin-form__full,
+.admin-form__actions {
+  flex: 1 1 100%;
+}
+
+.admin-form__fields,
+.admin-form__photo {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: 14px;
+  box-shadow: var(--admin-shadow);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.admin-form__fields {
+  flex: 2 1 460px;
+  min-width: 0;
+  padding: 28px;
+  gap: 20px;
+}
+
+.admin-form__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 20px;
+}
+
+.admin-form__photo {
+  flex: 1 1 280px;
+  max-width: 360px;
+  padding: 24px;
+  gap: 16px;
+}
+
+.admin-form__photo-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.admin-form__preview {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--admin-bg);
+}
+
+.admin-dropzone {
+  min-height: 200px;
+  border: 2px dashed var(--admin-border-strong);
+  border-radius: 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--admin-muted);
+  text-align: center;
+  padding: 16px;
+}
+
+.admin-dropzone--active {
+  border-color: var(--admin-accent);
+  background: var(--admin-mint-soft);
+}
+
+.admin-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Selector de estado con el color del badge */
+.admin-status-select {
+  min-height: 40px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-status-select:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.admin-order-items {
+  max-width: 320px;
+  color: var(--admin-muted);
+}
+
+/* Tablas del resumen */
+.admin-summary-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.admin-summary-grid > .admin-card:first-child {
+  flex: 2 1 520px;
+  min-width: 0;
+}
+
+.admin-summary-grid > .admin-card:last-child {
+  flex: 1 1 280px;
+}
+
+.admin-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin-card__header .admin-section-title {
+  margin: 0;
+}
+
+.admin-card__link {
+  color: var(--admin-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Las tablas del resumen son angostas, se evita partir fechas y montos */
+.admin-summary-grid .admin-table td,
+.admin-summary-grid .admin-table th {
+  white-space: nowrap;
 }
